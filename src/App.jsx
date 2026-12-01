@@ -14,6 +14,7 @@ import TextTools from "./pages/TextTools/TextTools.jsx";
 import MarkdownRenderer from "./pages/MarkdownRenderer/MarkdownRenderer.jsx";
 import PasswordGenerator from "./pages/PasswordGenerator/PasswordGenerator.jsx";
 import GuidGenerator from "./pages/GuidGenerator/GuidGenerator.jsx";
+import JsonFormatter from "./pages/JsonFormatter/JsonFormatter.jsx";
 import DateCalculator from "./pages/DateCalculator/DateCalculator.jsx";
 import UnitConverter from "./pages/UnitConverter/UnitConverter.jsx";
 import SandboxCards from "./pages/SandboxCards/SandboxCards.jsx";
@@ -127,6 +128,12 @@ export default function App() {
                   key={r.path}
                   path={r.path}
                   element={<GuidGenerator title={r.title} />}
+                />
+              ) : r.path === "/json" ? (
+                <Route
+                  key={r.path}
+                  path={r.path}
+                  element={<JsonFormatter title={r.title} />}
                 />
               ) : r.path === "/calculadora-datas" ? (
                 <Route

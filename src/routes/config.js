@@ -135,6 +135,13 @@ const routes = [
     category: "utilidades",
   },
   {
+    path: "/json",
+    type: "tools",
+    label: "JSON",
+    title: "Formatador de JSON",
+    category: "utilidades",
+  },
+  {
     path: "/calculadora-datas",
     type: "tools",
     label: "Calculadora de datas",
@@ -239,6 +246,7 @@ const details = {
   "/markdown": ["markdown", "Visualize arquivos Markdown e exporte para PDF."],
   "/senhas": ["key", "Crie senhas com tamanho e caracteres personalizados."],
   "/guid": ["fingerprint", "Gere GUIDs (UUID v4) e copie um ou todos de uma vez."],
+  "/json": ["braces", "Formate JSON e copie o resultado para a área de transferência."],
   "/calculadora-datas": ["calendar-range", "Calcule dias entre datas e some ou subtraia dias."],
   "/conversor-unidades": ["rulers", "Converta distância, peso, temperatura, velocidade e armazenamento."],
   "/qr-code": ["qr-code", "Transforme URLs em QR Codes e baixe em PNG."],
