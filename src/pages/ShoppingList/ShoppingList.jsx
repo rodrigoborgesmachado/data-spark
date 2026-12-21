@@ -3,6 +3,7 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import { useEffect, useRef, useState } from "react";
+import { onCloudChange, pushCloud } from "../../auth/cloud";
 import {
   createItem,
   createList,
@@ -72,7 +73,10 @@ export default function ShoppingList({ title = "Lista de compras" }) {
 
   useEffect(() => {
     setSaveFailed(!saveState(data));
+    pushCloud("shoppingList", data);
   }, [data]);
+
+  useEffect(() => onCloudChange("shoppingList", () => setData(readState())), []);
 
   function updateActive(update) {
     setData((current) => ({ ...current, active: { ...current.active, ...update(current.active) } }));

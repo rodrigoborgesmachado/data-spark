@@ -27,7 +27,12 @@ import CyclingCalculators from "./pages/CyclingCalculators/CyclingCalculators.js
 import About from "./pages/About/About.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy.jsx";
 import TermsOfUse from "./pages/TermsOfUse/TermsOfUse.jsx";
+import Plans from "./pages/Plans/Plans.jsx";
+import Contact from "./pages/Contact/Contact.jsx";
+import Faq from "./pages/Faq/Faq.jsx";
+import Account from "./pages/Account/Account.jsx";
 import { ROUTES } from "./routes/config";
+import PremiumGate from "./components/PremiumGate";
 
 const MobillsAnalyzer = lazy(() => import("./pages/MobillsAnalyzer/MobillsAnalyzer.jsx"));
 const ImageCompressor = lazy(() => import("./pages/ImageCompressor/ImageCompressor.jsx"));
@@ -103,7 +108,7 @@ export default function App() {
                 <Route
                   key={r.path}
                   path={r.path}
-                  element={<MobillsAnalyzer title={r.title} />}
+                  element={<PremiumGate title={r.title} description={r.description}><MobillsAnalyzer title={r.title} /></PremiumGate>}
                 />
               ) : r.path === "/compressor-imagens" ? (
                 <Route key={r.path} path={r.path} element={<ImageCompressor title={r.title} />} />
@@ -190,6 +195,10 @@ export default function App() {
             <Route path="/sobre" element={<About />} />
             <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
             <Route path="/termos-de-uso" element={<TermsOfUse />} />
+            <Route path="/planos" element={<Plans />} />
+            <Route path="/contato" element={<Contact />} />
+            <Route path="/perguntas-frequentes" element={<Faq />} />
+            <Route path="/conta" element={<Account />} />
             <Route path="*" element={<EmptyState title="Página não encontrada">Escolha uma ferramenta no menu ou volte ao início.</EmptyState>} />
           </Routes>
       </Suspense>

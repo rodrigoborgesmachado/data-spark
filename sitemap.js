@@ -1,7 +1,7 @@
 import { ROUTES } from './src/routes/config.js'
 
 const SITE_URL = 'https://data-spark.sunsalesystem.com.br'
-export const INSTITUTIONAL_PATHS = ['/sobre', '/politica-de-privacidade', '/termos-de-uso']
+export const INSTITUTIONAL_PATHS = ['/sobre', '/planos', '/perguntas-frequentes', '/contato', '/politica-de-privacidade', '/termos-de-uso']
 
 function buildSitemap() {
   const urls = [...ROUTES.map((route) => route.path), ...INSTITUTIONAL_PATHS]

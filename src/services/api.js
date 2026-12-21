@@ -1,4 +1,17 @@
+import { loadSession } from "./auth";
+
 const BASE_URL = "https://apisunsale.azurewebsites.net";
+const LIMIT_STATUS = [402, 429];
+
+function withSession(headers) {
+  const session = loadSession();
+  return session ? { ...headers, Authorization: `Bearer ${session.token}` } : headers;
+}
+
+async function limitError(res, fallback) {
+  const data = LIMIT_STATUS.includes(res.status) ? await res.json().catch(() => null) : null;
+  return new Error(data?.message || fallback);
+}
 
 /**
  * Fetches JSON and returns the *first* meaningful object.
@@ -8,13 +21,21 @@ export async function getFirstObject(path, params = {}) {
   const qs = new URLSearchParams(params);
   const url = `${BASE_URL}${path}${qs.toString() ? `?${qs}` : ""}`;
 
-  const res = await fetch(url, { headers: { accept: "text/plain" } });
-  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  const res = await fetch(url, { headers: withSession({ accept: "text/plain" }) });
+  if (!res.ok) throw await limitError(res, `API error: ${res.status}`);
 
   const data = await res.json();
   if (Array.isArray(data?.object)) return data.object[0] ?? null;
   if (data?.object && typeof data.object === "object") return data.object;
   return data;
+}
+
+export async function getList(path, params = {}) {
+  const qs = new URLSearchParams(params);
+  const res = await fetch(`${BASE_URL}${path}?${qs}`, { headers: withSession({ accept: "text/plain" }) });
+  if (!res.ok) throw await limitError(res, `API error: ${res.status}`);
+  const data = await res.json();
+  return Array.isArray(data?.object) ? data.object : [];
 }
 
 /**
@@ -28,10 +49,10 @@ export async function fetchCompanyByCnpj(rawCnpj) {
   if (cnpj.length !== 14) throw new Error("CNPJ deve ter 14 digitos.");
 
   const url = `${BASE_URL}/api/ReceitaCnpj/${cnpj}`;
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const res = await fetch(url, { headers: withSession({ accept: "application/json" }) });
 
   if (!res.ok) {
-    throw new Error(`Erro na consulta (${res.status}).`);
+    throw await limitError(res, `Erro na consulta (${res.status}).`);
   }
 
   const data = await res.json();
@@ -205,8 +226,10 @@ export async function fetchCnjCommunications({
     itensPorPagina: String(itensPorPagina),
   });
 
-  const url = `https://comunicaapi.pje.jus.br/api/v1/comunicacao?${params.toString()}`;
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const proxyParams = new URLSearchParams({ dataInicio, dataFim, siglaTribunal, pagina: String(pagina), itensPorPagina: String(itensPorPagina) });
+  let res = await fetch(`${BASE_URL}/api/Cnj/${oab}?${proxyParams}`, { headers: withSession({ accept: "application/json" }) }).catch(() => null);
+  if (res && !res.ok && LIMIT_STATUS.includes(res.status)) throw await limitError(res, `Erro na consulta (${res.status}).`);
+  if (!res?.ok) res = await fetch(`https://comunicaapi.pje.jus.br/api/v1/comunicacao?${params.toString()}`, { headers: { accept: "application/json" } });
   if (!res.ok) {
     throw new Error(`Erro na consulta (${res.status}).`);
   }

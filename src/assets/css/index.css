@@ -210,6 +210,28 @@ textarea.form-control { min-height: 190px; resize: vertical; }
 .info-page__content h3 { color: var(--text-primary); font-size: 16px; }
 .info-page__content p, .info-page__content ul { margin: 0; }
 .tool-guide { margin-top: 32px; }
+.plan-card--premium { border-color: var(--brand); }
+.plan-card__price { color: var(--text-primary); font-size: 32px; font-weight: 700; }
+.plan-card__price span { color: var(--text-secondary); font-size: 14px; font-weight: 500; }
+.plan-card .btn { justify-self: start; }
+.app-header__actions { display: flex; align-items: center; gap: 8px; }
+.account-menu.btn { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 11px; flex-shrink: 0; }
+.account-menu__email { color: var(--text-secondary); font-size: 12px; }
+.premium-notice { border-color: var(--brand); background: var(--accent-soft); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.premium-notice .panel__title { display: flex; align-items: center; gap: 8px; color: var(--brand); }
+.subscribe { display: grid; gap: 12px; }
+.subscribe__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.subscribe__row .form-control { max-width: 200px; }
+.batch { margin-top: 20px; }
+.batch__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.batch__form .form-control { max-width: 180px; }
+.batch__result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.auth-form__body { display: grid; gap: 12px; }
+.auth-form__body .muted { margin: 0; }
+.auth-form__notice { margin: 0; color: var(--text-secondary); }
+.auth-form__terms { margin: 0; color: var(--text-secondary); font-size: 12px; }
+.auth-form__footer { justify-content: space-between; }
+.auth-form__switch .btn-link { padding-left: 0; font-size: 13px; }
 .site-footer { border-top: 1px solid var(--border); color: var(--text-secondary); }
 .site-footer__inner { max-width: var(--max-content); margin: 0 auto; padding: 20px clamp(20px, 3vw, 48px); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 10px; }
 .site-footer__copy { margin: 0; }
@@ -877,7 +899,7 @@ textarea.form-control { min-height: 190px; resize: vertical; }
   .app-header { padding: 0 16px; }
   .header-brand, .header-divider { display: none; }
   .app-header__location { gap: 10px; }
-  .theme-toggle span { display: none; }
+  .theme-toggle span, .account-menu span { display: none; }
   .tool-grid { grid-template-columns: minmax(0, 1fr); }
   .catalog-toolbar { align-items: flex-start; flex-direction: column; gap: 8px; }
   .catalog-search { max-width: none; }

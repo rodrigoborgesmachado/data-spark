@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import ThemeProvider from "./theme/ThemeProvider";
+import AuthProvider from "./auth/AuthProvider";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "@fontsource/inter/latin-400.css";
@@ -18,7 +19,7 @@ if (root.dataset.path)
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ThemeProvider><App /></ThemeProvider>
+      <ThemeProvider><AuthProvider><App /></AuthProvider></ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

@@ -10,8 +10,13 @@ import PageHeader from "../../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../../components/Feedback";
 import { formatSize } from "../ImageCompressor/imageUtils";
 import { buildArgs, downloadName, EXTENSIONS, formatDuration, getExtension, getMetadata, QUALITIES, RESOLUTIONS, validateVideo } from "./videoUtils";
+import PremiumNotice from "../../components/PremiumNotice";
+import { useAuth } from "../../auth/AuthContext";
+import { FREE_VIDEO_MAX_MB } from "../../routes/plans";
 
 export default function VideoCompressor({ title = "Compressor de Vídeos" }) {
+  const { premium } = useAuth();
+  const [tooLarge, setTooLarge] = useState(false);
   const [source, setSource] = useState(null);
   const [result, setResult] = useState(null);
   const [quality, setQuality] = useState("media");
@@ -49,10 +54,15 @@ export default function VideoCompressor({ title = "Compressor de Vídeos" }) {
     if (urlsRef.current.source) URL.revokeObjectURL(urlsRef.current.source);
     urlsRef.current.source = null;
     setSource(null);
+    setTooLarge(false);
     setBusy("reading");
     try {
       if (files.length !== 1) throw new Error("Selecione apenas um vídeo por vez.");
       const file = validateVideo(files[0]);
+      if (!premium && file.size > FREE_VIDEO_MAX_MB * 1024 * 1024) {
+        setTooLarge(true);
+        return;
+      }
       const url = URL.createObjectURL(file);
       urlsRef.current.source = url;
       setSource({ file, url, ...(await getMetadata(url)) });
@@ -125,13 +135,14 @@ export default function VideoCompressor({ title = "Compressor de Vídeos" }) {
       onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}
       onDrop={(event) => { event.preventDefault(); selectFiles(event.dataTransfer.files); }}>
       <i className="bi bi-cloud-arrow-up image-compressor__upload-icon" aria-hidden="true" />
-      <div><h2 className="panel__title">Arraste um vídeo para cá</h2><p className="muted" id="video-file-help">MP4, MOV, WebM, MKV, AVI e outros • Um vídeo por vez • Até 300 MB</p></div>
+      <div><h2 className="panel__title">Arraste um vídeo para cá</h2><p className="muted" id="video-file-help">MP4, MOV, WebM, MKV, AVI e outros • Um vídeo por vez • Até {premium ? 300 : FREE_VIDEO_MAX_MB} MB</p></div>
       <Form.Control ref={inputRef} id="video-file" className="visually-hidden" type="file" accept={`video/*,${EXTENSIONS.map((item) => `.${item}`).join(",")}`} tabIndex={-1} aria-label="Selecionar vídeo" aria-describedby="video-file-help"
         onChange={(event) => { selectFiles(event.target.files); event.target.value = ""; }} />
       <Button type="button" variant="outline-secondary" disabled={Boolean(busy)} onClick={() => inputRef.current.click()}>{source ? "Selecionar outro vídeo" : "Selecionar vídeo"}</Button>
     </div>
 
     {busy === "reading" && <LoadingState>Lendo vídeo…</LoadingState>}
+    {tooLarge && <PremiumNotice title="Vídeo acima do limite gratuito">O plano gratuito comprime vídeos de até {FREE_VIDEO_MAX_MB} MB. Com o Premium, você comprime vídeos de até 300 MB.</PremiumNotice>}
     {error && <ErrorState>{error}</ErrorState>}
 
     {source && <>

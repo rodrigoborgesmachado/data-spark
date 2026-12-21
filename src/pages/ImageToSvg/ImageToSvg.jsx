@@ -5,8 +5,11 @@ import PageHeader from "../../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../../components/Feedback";
 import { formatSize, FORMATS, getDimensions, validateImage } from "../ImageCompressor/imageUtils";
 import { PRESETS, readImageData, svgName, traceImage } from "./svgUtils";
+import PremiumNotice from "../../components/PremiumNotice";
+import { useDailyLimit } from "../../auth/usage";
 
 export default function ImageToSvg({ title = "Imagem para SVG" }) {
+  const usage = useDailyLimit("imageToSvg");
   const [source, setSource] = useState(null);
   const [result, setResult] = useState(null);
   const [preset, setPreset] = useState(PRESETS[1]);
@@ -62,7 +65,7 @@ export default function ImageToSvg({ title = "Imagem para SVG" }) {
 
   async function convert(event) {
     event.preventDefault();
-    if (!source || busy) return;
+    if (!source || busy || !usage.allow()) return;
     clearResult();
     setBusy("converting");
     const controller = new AbortController();
@@ -106,6 +109,7 @@ export default function ImageToSvg({ title = "Imagem para SVG" }) {
     </div>
 
     {busy === "reading" && <LoadingState>Lendo imagem…</LoadingState>}
+    {usage.blocked && <PremiumNotice limit={usage.limit} />}
     {error && <ErrorState>{error}</ErrorState>}
 
     {source && <>

@@ -85,6 +85,7 @@ try {
     if (errors.length) failures.push(`${path}: ${errors[0]}`);
     pages.push([path, errors.length ? spa : html]);
   }
+  pages.push(["/conta", spa]);
   for (const [path, html] of pages) {
     await mkdir(dirname(output(path)), { recursive: true });
     await writeFile(output(path), html);

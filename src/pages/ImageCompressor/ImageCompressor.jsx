@@ -8,6 +8,8 @@ import compressionLibraryUrl from "browser-image-compression/dist/browser-image-
 import PageHeader from "../../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../../components/Feedback";
 import { downloadName, formatSize, FORMATS, getDimensions, validateImage } from "./imageUtils";
+import PremiumNotice from "../../components/PremiumNotice";
+import { useDailyLimit } from "../../auth/usage";
 
 const PRESETS = [
   { label: "Leve", quality: 90 },
@@ -16,6 +18,7 @@ const PRESETS = [
 ];
 
 export default function ImageCompressor({ title = "Compressor de Imagens" }) {
+  const usage = useDailyLimit("imageCompressor");
   const [source, setSource] = useState(null);
   const [result, setResult] = useState(null);
   const [quality, setQuality] = useState(75);
@@ -70,7 +73,7 @@ export default function ImageCompressor({ title = "Compressor de Imagens" }) {
 
   async function compress(event) {
     event.preventDefault();
-    if (!source || busy) return;
+    if (!source || busy || !usage.allow()) return;
     clearResult();
     setBusy("compressing");
     setProgress(0);
@@ -123,6 +126,7 @@ export default function ImageCompressor({ title = "Compressor de Imagens" }) {
     </div>
 
     {busy === "reading" && <LoadingState>Lendo imagem…</LoadingState>}
+    {usage.blocked && <PremiumNotice limit={usage.limit} />}
     {error && <ErrorState>{error}</ErrorState>}
 
     {source && <>

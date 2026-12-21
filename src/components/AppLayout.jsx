@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import Sidebar from "./Sidebar";
@@ -6,6 +6,7 @@ import AppHeader from "./AppHeader";
 import Footer from "./Footer";
 import PageMeta from "./PageMeta";
 import ToolGuide from "./ToolGuide";
+import { onCloudChange, pushCloud } from "../auth/cloud";
 
 const FAVORITES_KEY = "dataSpark.favorites.v1";
 
@@ -23,9 +24,11 @@ export default function AppLayout({ children }) {
   const [showMenu, setShowMenu] = useState(false);
   const [favorites, setFavorites] = useState(readFavorites);
   const { pathname } = useLocation();
+  useEffect(() => onCloudChange("favorites", () => setFavorites(readFavorites())), []);
   function toggleFavorite(path) {
     const next = favorites.includes(path) ? favorites.filter((item) => item !== path) : [...favorites, path];
     setFavorites(next);
+    pushCloud("favorites", next);
     try {
       if (next.length) localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
       else localStorage.removeItem(FAVORITES_KEY);

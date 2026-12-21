@@ -4,8 +4,11 @@ import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { getFileName, parseList, renderListImages, toWhatsAppText } from "./listImage";
+import PremiumNotice from "../../components/PremiumNotice";
+import { useDailyLimit } from "../../auth/usage";
 
 export default function ListImage({ title = "Lista em imagem" }) {
+  const usage = useDailyLimit("listImage");
   const [listTitle, setListTitle] = useState("");
   const [text, setText] = useState("");
   const [columns, setColumns] = useState("1");
@@ -30,6 +33,8 @@ export default function ListImage({ title = "Lista em imagem" }) {
       setImages([]);
       return;
     }
+
+    if (!usage.allow()) return;
 
     try {
       setLoading(true);
@@ -158,6 +163,7 @@ export default function ListImage({ title = "Lista em imagem" }) {
       </Form>
 
       {loading && <LoadingState>Gerando imagem…</LoadingState>}
+      {usage.blocked && <PremiumNotice limit={usage.limit} />}
       {err && <ErrorState>{err}</ErrorState>}
 
       {images.length > 0 && (

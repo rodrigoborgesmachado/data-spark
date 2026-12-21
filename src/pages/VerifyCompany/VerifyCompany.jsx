@@ -4,6 +4,8 @@ import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import { useMemo, useState } from "react";
 import { fetchCompanyByCnpj } from "../../services/api";
+import PremiumNotice from "../../components/PremiumNotice";
+import { useDailyLimit } from "../../auth/usage";
 
 function formatActivities(list) {
   if (!Array.isArray(list) || list.length === 0) return "";
@@ -26,6 +28,7 @@ function formatAddress(data) {
 }
 
 export default function VerifyCompany({ title = "Verificar empresa" }) {
+  const usage = useDailyLimit("cnpj");
   const [cnpj, setCnpj] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -58,6 +61,7 @@ export default function VerifyCompany({ title = "Verificar empresa" }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (!usage.allow()) return;
     try {
       setError("");
       setLoading(true);
@@ -101,6 +105,7 @@ export default function VerifyCompany({ title = "Verificar empresa" }) {
         </div>
       </Form>
 
+      {usage.blocked && <PremiumNotice limit={usage.limit} />}
       {error && <ErrorState>{error}</ErrorState>}
       {loading && <LoadingState>Buscando dados...</LoadingState>}
 

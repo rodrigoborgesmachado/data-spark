@@ -4,6 +4,8 @@ import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import { useState } from "react";
 import { fetchCnjCommunications } from "../../services/api";
+import PremiumNotice from "../../components/PremiumNotice";
+import { useDailyLimit } from "../../auth/usage";
 
 function formatDateLabel(value) {
   if (!value) return "";
@@ -32,6 +34,7 @@ function listNames(items) {
 }
 
 export default function Cnj() {
+  const usage = useDailyLimit("cnj");
   const [oab, setOab] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
@@ -43,6 +46,7 @@ export default function Cnj() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!usage.allow()) return;
     try {
       setError("");
       setLoading(true);
@@ -120,6 +124,7 @@ export default function Cnj() {
         </div>
       </Form>
 
+      {usage.blocked && <PremiumNotice limit={usage.limit} />}
       {error && <ErrorState>{error}</ErrorState>}
       {loading && <LoadingState>Consultando CNJ...</LoadingState>}
 

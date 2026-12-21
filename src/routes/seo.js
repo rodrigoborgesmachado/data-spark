@@ -7,6 +7,24 @@ export const NOT_FOUND = {
   noindex: true,
 };
 
+const FAQ_GROUPS = [
+  ["Uso das ferramentas", [
+    ["Preciso criar conta para usar o Data Spark?", "Não. Todas as ferramentas abrem e funcionam sem conta. A conta só é necessária para contratar o Premium."],
+    ["Os dados gerados são reais?", "Não. CPF, CNPJ, cartões e demais dados são fictícios, com formato válido, e servem apenas para testar sistemas. Usá-los em cadastros reais pode ser crime."],
+    ["Meus arquivos são enviados para algum servidor?", "Não. Imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no seu navegador e não saem do seu dispositivo."],
+    ["De onde vêm as consultas?", "De fontes públicas: Receita Federal (CNPJ), ViaCEP, BrasilAPI, IBGE, tabela FIPE e a API de comunicações processuais do CNJ. Para fins oficiais, confira na fonte original."],
+    ["Uma consulta não funcionou. O que fazer?", "Os serviços públicos às vezes ficam fora do ar. Tente de novo em alguns minutos e, se continuar, fale com a gente pela página de Contato."],
+  ]],
+  ["Plano gratuito e Premium", [
+    ["O que o plano gratuito tem de limite?", "Geradores, consultas de CNPJ e CNJ, compressores e conversores têm um limite diário. As demais ferramentas não têm limite. A lista completa está na página de Planos."],
+    ["Quanto custa o Premium?", "R$ 10 por ano, em pagamento único, com 365 dias de acesso a todas as ferramentas sem limite e aos recursos exclusivos."],
+    ["O Premium renova sozinho?", "Não. Não há cobrança recorrente. Ao fim dos 365 dias a conta volta ao plano gratuito, e você contrata de novo se quiser."],
+    ["Quais as formas de pagamento?", "Pix, cartão de crédito ou boleto, processados pelo Asaas. O Premium é liberado assim que o pagamento é confirmado."],
+    ["Posso pedir reembolso?", "Sim. Em até 7 dias após o pagamento você pode desistir e receber o valor integral, pelo mesmo meio de pagamento. Basta enviar um e-mail pela página de Contato a partir do e-mail da conta."],
+    ["Uso a mesma conta de outros sites da SunSale?", "Sim. O login é feito pela conta SunSale, compartilhada com outros projetos da SunSale System, mas o Premium do Data Spark vale apenas para o Data Spark."],
+  ]],
+];
+
 export const SEO = {
   "/": {
     title: "Data Spark: consultas, geradores de dados e ferramentas online grátis",
@@ -358,10 +376,29 @@ export const SEO = {
   },
   "/politica-de-privacidade": {
     title: "Política de Privacidade",
-    description: "Saiba quais dados o Data Spark trata, como as consultas funcionam e quais informações ficam apenas no seu navegador.",
+    description: "Saiba quais dados o Data Spark trata, o que fica apenas no seu navegador, como funcionam conta e pagamento e quais são seus direitos pela LGPD.",
   },
   "/termos-de-uso": {
     title: "Termos de Uso",
-    description: "Leia os termos de uso do Data Spark, incluindo as regras para uso dos dados fictícios e das consultas públicas.",
+    description: "Termos de uso do Data Spark: plano gratuito e limites, Premium com pagamento único, direito de arrependimento em 7 dias e uso dos dados fictícios.",
+  },
+  "/planos": {
+    title: "Planos: gratuito e Premium por R$ 10 por ano",
+    description: "Use as ferramentas do Data Spark de graça ou libere tudo sem limites, com geração em lote e dados na nuvem, por R$ 10 ao ano em pagamento único.",
+  },
+  "/contato": {
+    title: "Contato",
+    description: "Fale com a equipe do Data Spark para tirar dúvidas, sugerir ferramentas, relatar problemas ou tratar de pagamento e dados pessoais.",
+  },
+  "/conta": {
+    title: "Minha conta",
+    description: "Veja seu plano, a validade do Premium e assine ou renove o Data Spark Premium.",
+    noindex: true,
+  },
+  "/perguntas-frequentes": {
+    title: "Perguntas frequentes",
+    description: "Dúvidas sobre o Data Spark: dados fictícios, privacidade dos arquivos, limites do plano gratuito, Premium, pagamento e reembolso.",
+    groups: FAQ_GROUPS,
+    faq: FAQ_GROUPS.flatMap(([, questions]) => questions),
   },
 };

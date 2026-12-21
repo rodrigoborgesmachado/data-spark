@@ -12,6 +12,9 @@ export default function Footer() {
 
         <nav className="site-footer__nav" aria-label="Links institucionais">
           <Link to="/sobre">Sobre</Link>
+          <Link to="/planos">Planos</Link>
+          <Link to="/perguntas-frequentes">Perguntas frequentes</Link>
+          <Link to="/contato">Contato</Link>
           <Link to="/politica-de-privacidade">Política de Privacidade</Link>
           <Link to="/termos-de-uso">Termos de Uso</Link>
         </nav>
