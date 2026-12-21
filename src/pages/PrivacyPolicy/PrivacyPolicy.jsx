@@ -73,14 +73,24 @@ export default function PrivacyPolicy() {
         <p>
           O Data Spark não vende dados pessoais. Os dados são compartilhados
           apenas com quem é necessário para o serviço funcionar: o Asaas
-          (pagamentos), a Microsoft Azure (hospedagem) e os serviços públicos
-          consultados, além de autoridades quando exigido por lei.
+          (pagamentos), a Microsoft Azure (hospedagem), o Google (estatísticas
+          de acesso) e os serviços públicos consultados, além de autoridades
+          quando exigido por lei.
         </p>
 
-        <h2>10. Cookies e anúncios</h2>
+        <h2>10. Cookies, estatísticas e anúncios</h2>
+        <p>
+          O Data Spark usa o Google Analytics, carregado pelo Google Tag
+          Manager, para medir de forma agregada quais páginas e ferramentas são
+          acessadas. Ele usa cookies de análise e recebe dados técnicos da
+          visita, como páginas vistas, dispositivo, navegador e localização
+          aproximada, sem o conteúdo que você digita ou os arquivos que você
+          processa. Você pode bloquear esses cookies nas configurações do
+          navegador sem perder nenhuma funcionalidade.
+        </p>
         <p>
           O Data Spark não usa cookies de publicidade. O armazenamento local é
-          usado apenas para o funcionamento das ferramentas e para manter você
+          usado para o funcionamento das ferramentas e para manter você
           conectado à sua conta.
         </p>
 
