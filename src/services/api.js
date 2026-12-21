@@ -138,8 +138,8 @@ export async function fetchCep(rawCep) {
 /**
  * FIPE: brands by vehicle type (carros, motos, caminhoes).
  */
-export async function fetchFipeBrands() {
-  const url = "https://parallelum.com.br/fipe/api/v1/carros/marcas";
+export async function fetchFipeBrands(type = "carros") {
+  const url = `https://parallelum.com.br/fipe/api/v1/${type}/marcas`;
   const res = await fetch(url, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`Erro ao buscar marcas (${res.status}).`);
   return res.json();
@@ -148,10 +148,10 @@ export async function fetchFipeBrands() {
 /**
  * FIPE: models for a brand.
  */
-export async function fetchFipeModels(brandCode) {
+export async function fetchFipeModels(brandCode, type = "carros") {
   const b = String(brandCode || "").trim();
   if (!b) throw new Error("Informe a marca.");
-  const url = `https://parallelum.com.br/fipe/api/v1/carros/marcas/${encodeURIComponent(
+  const url = `https://parallelum.com.br/fipe/api/v1/${type}/marcas/${encodeURIComponent(
     b
   )}/modelos`;
   const res = await fetch(url, { headers: { accept: "application/json" } });
@@ -162,11 +162,11 @@ export async function fetchFipeModels(brandCode) {
 /**
  * FIPE: years for a model.
  */
-export async function fetchFipeYears(brandCode, modelCode) {
+export async function fetchFipeYears(brandCode, modelCode, type = "carros") {
   const b = String(brandCode || "").trim();
   const m = String(modelCode || "").trim();
   if (!b || !m) throw new Error("Informe marca e modelo.");
-  const url = `https://parallelum.com.br/fipe/api/v1/carros/marcas/${encodeURIComponent(
+  const url = `https://parallelum.com.br/fipe/api/v1/${type}/marcas/${encodeURIComponent(
     b
   )}/modelos/${encodeURIComponent(m)}/anos`;
   const res = await fetch(url, { headers: { accept: "application/json" } });
@@ -177,12 +177,12 @@ export async function fetchFipeYears(brandCode, modelCode) {
 /**
  * FIPE: price for a specific year.
  */
-export async function fetchFipePrice(brandCode, modelCode, yearCode) {
+export async function fetchFipePrice(brandCode, modelCode, yearCode, type = "carros") {
   const b = String(brandCode || "").trim();
   const m = String(modelCode || "").trim();
   const y = String(yearCode || "").trim();
   if (!b || !m || !y) throw new Error("Informe marca, modelo e ano.");
-  const url = `https://parallelum.com.br/fipe/api/v1/carros/marcas/${encodeURIComponent(
+  const url = `https://parallelum.com.br/fipe/api/v1/${type}/marcas/${encodeURIComponent(
     b
   )}/modelos/${encodeURIComponent(m)}/anos/${encodeURIComponent(y)}`;
   const res = await fetch(url, { headers: { accept: "application/json" } });

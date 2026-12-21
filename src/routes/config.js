@@ -13,6 +13,13 @@ const routes = [
     category: "consultas",
   },
   {
+    path: "/ipva",
+    type: "data",
+    label: "IPVA 2027",
+    title: "IPVA 2027",
+    category: "consultas",
+  },
+  {
     path: "/verify-company",
     type: "verify",
     label: "Verificar empresa",
@@ -230,6 +237,7 @@ export const CATEGORIES = [
 const details = {
   "/": ["grid", "Todas as suas ferramentas em um só lugar.", "Início"],
   "/fipe": ["car-front", "Consulte preços de veículos por marca, modelo e ano."],
+  "/ipva": ["receipt", "Estime o IPVA 2027 do seu veículo em qualquer estado."],
   "/verify-company": ["building", "Consulte dados cadastrais de empresas por CNPJ."],
   "/ibge-nomes": ["people", "Explore a frequência e o histórico de nomes no Brasil."],
   "/feriados": ["calendar-event", "Confira os feriados nacionais de qualquer ano."],

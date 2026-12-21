@@ -51,6 +51,20 @@ export const SEO = {
       ["Com que frequência a tabela é atualizada?", "A FIPE publica os valores mensalmente. A consulta mostra o mês de referência do preço exibido."],
     ],
   },
+  "/ipva": {
+    title: "IPVA 2027: calcular o valor por estado com a tabela FIPE",
+    description: "Estime o IPVA 2027 de carros, motos e caminhões nos 27 estados a partir do valor FIPE, com alíquota, desconto à vista, parcelas e isenções.",
+    intro: [
+      "Escolha o estado, o tipo de veículo e o modelo para estimar o IPVA 2027. O cálculo usa o valor FIPE atual e as regras de cada estado: alíquota por tipo de veículo, combustível e potência, isenção por idade, desconto à vista e número de parcelas.",
+      "Os estados que ainda não publicaram as regras de 2027 usam as de 2026, e o resultado indica qual regra foi aplicada, com o link da Secretaria da Fazenda.",
+    ],
+    faq: [
+      ["Como o IPVA é calculado?", "O IPVA é o valor venal do veículo multiplicado pela alíquota do estado. A maioria dos estados usa a tabela FIPE como referência para o valor venal."],
+      ["O valor estimado é o valor oficial?", "Não. Cada estado publica sua própria tabela de valor venal para 2027, que pode diferir do valor FIPE atual. Confira o valor oficial na Secretaria da Fazenda antes de pagar."],
+      ["Carro antigo paga IPVA?", "Depende do estado. A maioria isenta veículos com 15 ou 20 anos de fabricação, e alguns só a partir de 30 anos. A ferramenta aplica a isenção pela idade do ano-modelo."],
+      ["Carro elétrico paga IPVA?", "Vários estados isentam elétricos, às vezes com limite de valor ou exigência de compra no estado. Outros cobram a alíquota normal ou uma reduzida."],
+    ],
+  },
   "/verify-company": {
     title: "Consultar CNPJ: dados da empresa grátis",
     description: "Consulte um CNPJ e veja razão social, nome fantasia, situação cadastral, abertura, atividades, capital social, endereço e contatos da empresa.",

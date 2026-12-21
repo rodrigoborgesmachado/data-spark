@@ -10,6 +10,7 @@ import Holidays from "./pages/Holidays/Holidays.jsx";
 import Banks from "./pages/Banks/Banks.jsx";
 import Cep from "./pages/Cep/Cep.jsx";
 import Fipe from "./pages/Fipe/Fipe.jsx";
+import Ipva from "./pages/Ipva/Ipva.jsx";
 import TextTools from "./pages/TextTools/TextTools.jsx";
 import MarkdownRenderer from "./pages/MarkdownRenderer/MarkdownRenderer.jsx";
 import PasswordGenerator from "./pages/PasswordGenerator/PasswordGenerator.jsx";
@@ -90,6 +91,9 @@ export default function App() {
               }
               if (r.path === "/fipe") {
                 return <Route key={r.path} path={r.path} element={<Fipe />} />;
+              }
+              if (r.path === "/ipva") {
+                return <Route key={r.path} path={r.path} element={<Ipva />} />;
               }
               if (r.path === "/cnj") {
                 return <Route key={r.path} path={r.path} element={<Cnj />} />;

@@ -3,6 +3,7 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   fetchFipeBrands,
   fetchFipeModels,
@@ -111,7 +112,7 @@ export default function Fipe() {
   return (
     <section className="verify">
       <PageHeader eyebrow="FIPE" title="Consulta FIPE" description={<>
-            Selecione marca, modelo e ano para ver o preco FIPE.
+            Selecione marca, modelo e ano para ver o preco FIPE. Para estimar o imposto, use a <Link to="/ipva">calculadora de IPVA 2027</Link>.
           </>} />
 
       <div className="panel">
