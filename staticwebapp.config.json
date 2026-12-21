@@ -1,24 +1,7 @@
 {
-  "navigationFallback": {
-    "rewrite": "/index.html",
-    "exclude": [
-      "/assets/*",
-      "/img/*",
-      "/static/*",
-      "/*.css",
-      "/*.js",
-      "/*.map",
-      "/*.png",
-      "/*.jpg",
-      "/*.jpeg",
-      "/*.svg",
-      "/favicon.ico",
-      "/robots.txt",
-      "/sitemap.xml"
-    ]
-  },
+  "trailingSlash": "never",
   "responseOverrides": {
-    "404": { "rewrite": "/index.html" }
+    "404": { "rewrite": "/404.html", "statusCode": 404 }
   },
   "globalHeaders": {
     "X-Frame-Options": "SAMEORIGIN",

@@ -209,6 +209,7 @@ textarea.form-control { min-height: 190px; resize: vertical; }
 .info-page__content h2 { color: var(--text-primary); font-size: 20px; margin: 16px 0 0; }
 .info-page__content h3 { color: var(--text-primary); font-size: 16px; }
 .info-page__content p, .info-page__content ul { margin: 0; }
+.tool-guide { margin-top: 32px; }
 .site-footer { border-top: 1px solid var(--border); color: var(--text-secondary); }
 .site-footer__inner { max-width: var(--max-content); margin: 0 auto; padding: 20px clamp(20px, 3vw, 48px); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 10px; }
 .site-footer__copy { margin: 0; }
@@ -903,7 +904,7 @@ textarea.form-control { min-height: 190px; resize: vertical; }
 @media print {
   body { background: #fff; color: #252a36; }
   .layout { display: block; }
-  .sidebar, .app-header, .site-footer, .skip-link, .markdown-page > .page-header, .markdown-controls, .markdown-source-panel { display: none !important; }
+  .sidebar, .app-header, .site-footer, .skip-link, .markdown-page > .page-header, .markdown-controls, .markdown-source-panel, .tool-guide { display: none !important; }
   .content { padding: 0; max-width: none; }
   .markdown-print-area { border: none; padding: 0; background: #fff; color: #252a36; }
   .markdown-preview { background: #fff; color: #252a36; overflow: visible; }

@@ -11,7 +11,11 @@ import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-700.css";
 import "./assets/css/index.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+if (root.dataset.path)
+  document.head.querySelectorAll("title, meta[name=description], meta[name=robots], meta[property^='og:'], meta[name^='twitter:'], link[rel=canonical]").forEach((tag) => tag.remove());
+
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <BrowserRouter>
       <ThemeProvider><App /></ThemeProvider>

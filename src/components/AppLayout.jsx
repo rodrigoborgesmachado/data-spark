@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import Sidebar from "./Sidebar";
 import AppHeader from "./AppHeader";
 import Footer from "./Footer";
+import PageMeta from "./PageMeta";
+import ToolGuide from "./ToolGuide";
 
 const FAVORITES_KEY = "dataSpark.favorites.v1";
 
@@ -19,6 +22,7 @@ export default function AppLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [favorites, setFavorites] = useState(readFavorites);
+  const { pathname } = useLocation();
   function toggleFavorite(path) {
     const next = favorites.includes(path) ? favorites.filter((item) => item !== path) : [...favorites, path];
     setFavorites(next);
@@ -28,6 +32,7 @@ export default function AppLayout({ children }) {
     } catch { /* Keep the favorites for this session. */ }
   }
   return <div className={`layout ${collapsed ? "layout--collapsed" : ""}`}>
+    <PageMeta path={pathname} />
     <a className="skip-link" href="#main-content">Ir para o conteúdo</a>
     <aside className="sidebar"><Sidebar collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} favorites={favorites} onToggleFavorite={toggleFavorite} /></aside>
     <Offcanvas show={showMenu} onHide={() => setShowMenu(false)} className="mobile-sidebar" aria-labelledby="navigation-title">
@@ -36,7 +41,7 @@ export default function AppLayout({ children }) {
     </Offcanvas>
     <div className="page-shell">
       <AppHeader onMenu={() => setShowMenu(true)} />
-      <main className="content" id="main-content" tabIndex={-1}>{children}</main>
+      <main className="content" id="main-content" tabIndex={-1}>{children}<ToolGuide path={pathname} /></main>
       <Footer />
     </div>
   </div>;
