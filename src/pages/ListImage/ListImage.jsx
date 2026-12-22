@@ -4,7 +4,7 @@ import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { getFileName, parseList, renderListImages, toWhatsAppText } from "./listImage";
-import PremiumNotice from "../../components/PremiumNotice";
+import UsageLimit from "../../components/UsageLimit";
 import { useDailyLimit } from "../../auth/usage";
 
 export default function ListImage({ title = "Lista em imagem" }) {
@@ -46,6 +46,7 @@ export default function ListImage({ title = "Lista em imagem" }) {
         const name = blobs.length > 1 ? `${fileName}-${index + 1}.png` : `${fileName}.png`;
         return { name, url: URL.createObjectURL(blob), file: new File([blob], name, { type: "image/png" }) };
       }));
+      usage.count();
     } catch {
       setErr("Não foi possível gerar a imagem.");
       setImages([]);
@@ -163,7 +164,7 @@ export default function ListImage({ title = "Lista em imagem" }) {
       </Form>
 
       {loading && <LoadingState>Gerando imagem…</LoadingState>}
-      {usage.blocked && <PremiumNotice limit={usage.limit} />}
+      <UsageLimit usage={usage} />
       {err && <ErrorState>{err}</ErrorState>}
 
       {images.length > 0 && (

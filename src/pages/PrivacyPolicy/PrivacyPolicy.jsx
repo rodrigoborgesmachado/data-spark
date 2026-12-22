@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
         <p>Boa parte das ferramentas funciona inteiramente no seu dispositivo:</p>
         <ul>
           <li>imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no navegador e nunca são enviados a servidores;</li>
-          <li>textos, JSON, senhas e GUIDs gerados não são enviados nem armazenados;</li>
+          <li>textos, JSON, senhas e GUIDs gerados, e os números das ferramentas de CPF e CNPJ, não são enviados nem armazenados;</li>
           <li>tema, favoritos e listas de compras ficam salvos no armazenamento local (localStorage) do navegador, e você pode apagá-los limpando os dados do site.</li>
         </ul>
 
@@ -48,8 +48,8 @@ export default function PrivacyPolicy() {
 
         <h2>6. Dados salvos na nuvem</h2>
         <p>
-          Com o Premium, a lista de compras, os favoritos e o histórico podem
-          ser sincronizados com a sua conta para uso em outros dispositivos.
+          Com o Premium, a lista de compras, os favoritos, o histórico e os
+          modelos de massa de teste podem ser sincronizados com a sua conta para uso em outros dispositivos.
           Esses dados ficam associados à conta até que você os apague ou peça
           a exclusão.
         </p>

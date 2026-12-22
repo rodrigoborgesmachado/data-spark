@@ -4,7 +4,7 @@ import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import { useMemo, useState } from "react";
 import { fetchCompanyByCnpj } from "../../services/api";
-import PremiumNotice from "../../components/PremiumNotice";
+import UsageLimit from "../../components/UsageLimit";
 import { useDailyLimit } from "../../auth/usage";
 
 function formatActivities(list) {
@@ -67,7 +67,9 @@ export default function VerifyCompany({ title = "Verificar empresa" }) {
       setLoading(true);
       const data = await fetchCompanyByCnpj(cnpj);
       setCompany(data);
+      usage.count();
     } catch (err) {
+      usage.fail(err);
       setCompany(null);
       setError(err?.message || "Erro ao consultar CNPJ.");
     } finally {
@@ -92,7 +94,7 @@ export default function VerifyCompany({ title = "Verificar empresa" }) {
               value={cnpj}
               onChange={(e) => setCnpj(e.target.value)}
               placeholder="00.000.000/0000-00"
-              inputMode="numeric"
+              autoCapitalize="characters"
               autoComplete="off"
             />
             <Button className="btn" type="submit" disabled={loading}>
@@ -100,12 +102,12 @@ export default function VerifyCompany({ title = "Verificar empresa" }) {
             </Button>
           </div>
           <p className="hint">
-            Exemplo: 03.007.331/0001-41.
+            Exemplos: 03.007.331/0001-41 ou, no formato com letras, 00.000.000/E08G-12.
           </p>
         </div>
       </Form>
 
-      {usage.blocked && <PremiumNotice limit={usage.limit} />}
+      <UsageLimit usage={usage} />
       {error && <ErrorState>{error}</ErrorState>}
       {loading && <LoadingState>Buscando dados...</LoadingState>}
 

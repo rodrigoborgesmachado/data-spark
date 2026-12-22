@@ -5,7 +5,7 @@ import PageHeader from "../../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../../components/Feedback";
 import { formatSize, FORMATS, getDimensions, validateImage } from "../ImageCompressor/imageUtils";
 import { PRESETS, readImageData, svgName, traceImage } from "./svgUtils";
-import PremiumNotice from "../../components/PremiumNotice";
+import UsageLimit from "../../components/UsageLimit";
 import { useDailyLimit } from "../../auth/usage";
 
 export default function ImageToSvg({ title = "Imagem para SVG" }) {
@@ -78,6 +78,7 @@ export default function ImageToSvg({ title = "Imagem para SVG" }) {
       const url = URL.createObjectURL(file);
       urlsRef.current.result = url;
       setResult({ svg, file, url, width: image.width, height: image.height });
+      usage.count();
     } catch (err) {
       if (!controller.signal.aborted) setError(err?.message?.startsWith("Não foi possível converter") ? err.message : "Não foi possível converter a imagem. Tente uma resolução menor ou menos cores.");
     } finally {
@@ -109,7 +110,7 @@ export default function ImageToSvg({ title = "Imagem para SVG" }) {
     </div>
 
     {busy === "reading" && <LoadingState>Lendo imagem…</LoadingState>}
-    {usage.blocked && <PremiumNotice limit={usage.limit} />}
+    <UsageLimit usage={usage} />
     {error && <ErrorState>{error}</ErrorState>}
 
     {source && <>

@@ -13,6 +13,10 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+export function downloadText(text, fileName) {
+  download(new Blob([text], { type: "text/plain;charset=utf-8" }), fileName);
+}
+
 export function downloadJson(rows, name) {
   download(new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }), `${name}.json`);
 }

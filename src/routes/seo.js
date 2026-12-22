@@ -74,6 +74,7 @@ export const SEO = {
     ],
     faq: [
       ["A consulta de CNPJ é oficial?", "Os dados vêm de bases públicas da Receita Federal. Para documentos com valor legal, emita o comprovante no site da Receita."],
+      ["A consulta aceita CNPJ com letras?", "Sim. Desde julho de 2026 a Receita Federal emite CNPJ alfanumérico para novas inscrições. Digite as letras e os números, com ou sem pontuação. Os CNPJs só com números continuam válidos."],
       ["Posso consultar CNPJ de MEI?", "Sim. MEI também tem CNPJ e aparece na consulta com os dados públicos disponíveis."],
     ],
   },
@@ -126,15 +127,43 @@ export const SEO = {
     ],
   },
   "/cnj": {
-    title: "Consultar intimações do TJMG por OAB (CNJ)",
-    description: "Consulte comunicações processuais do TJMG pelo número da OAB e período, com processo, órgão, advogados e texto da intimação.",
+    title: "Consultar intimações por OAB em todos os tribunais (CNJ)",
+    description: "Consulte intimações e comunicações processuais pelo número da OAB, em todos os tribunais ou em um só, com processo, órgão, advogados e texto.",
     intro: [
-      "Informe o número da OAB e o período de disponibilização para listar as comunicações processuais do TJMG: tribunal, órgão, tipo, número do processo, destinatários, advogados e o texto da comunicação.",
+      "Informe o número e a UF da OAB e o período de disponibilização para listar as comunicações processuais de todos os tribunais, ou escolha um só. O resultado mostra tribunal, órgão, tipo, número do processo, destinatários, advogados e o texto da comunicação.",
       "A consulta usa a API pública de comunicações processuais do CNJ (PJe).",
     ],
     faq: [
-      ["Preciso informar a UF da OAB?", "Não. Informe apenas os números da inscrição, sem UF ou barras."],
+      ["Preciso informar a UF da OAB?", "Sim. O mesmo número de inscrição pode existir em estados diferentes, e a UF evita misturar advogados."],
+      ["Quais tribunais aparecem na consulta?", "Os que enviam comunicações para a API do CNJ, como tribunais de justiça, regionais federais, do trabalho e eleitorais, além de tribunais superiores."],
       ["A consulta substitui o acompanhamento oficial?", "Não. Ela facilita a conferência, mas os prazos devem ser controlados pelos sistemas oficiais dos tribunais."],
+    ],
+  },
+  "/cpf": {
+    title: "Gerador e validador de CPF para testes",
+    description: "Gere CPFs com dígitos verificadores corretos para testar sistemas, com ou sem pontuação, e valide um CPF na hora, sem enviar dados.",
+    intro: [
+      "Gere um ou vários números de CPF, com ou sem pontuação, para testar formulários e sistemas. Também dá para conferir se um CPF é válido e ver o motivo quando não é.",
+      "O cálculo é feito no seu navegador, e os números informados não são enviados a servidores.",
+    ],
+    faq: [
+      ["Como saber se um CPF é válido?", "Os dois últimos dígitos são calculados a partir dos nove primeiros. A ferramenta refaz essa conta e compara o resultado."],
+      ["CPF válido quer dizer que ele existe?", "Não. A validação confere só o formato e os dígitos. A situação cadastral é consultada no site da Receita Federal."],
+      ["Posso usar o CPF gerado em um cadastro real?", "Não. Os números são aleatórios e servem apenas para testes. Usá-los em cadastros reais pode ser crime."],
+    ],
+  },
+  "/cnpj": {
+    title: "Gerador e validador de CNPJ, inclusive alfanumérico",
+    description: "Gere CNPJs para testes, só com números ou no formato alfanumérico, e valide um CNPJ na hora, com ou sem pontuação, sem enviar dados.",
+    intro: [
+      "Gere números de CNPJ para testar sistemas nos dois formatos: o tradicional, só com números, e o alfanumérico, que a Receita Federal emite desde julho de 2026.",
+      "Também dá para conferir se um CNPJ é válido e ver o motivo quando não é. Tudo acontece no seu navegador.",
+    ],
+    faq: [
+      ["Como é o CNPJ alfanumérico?", "Ele continua com 14 posições. As 12 primeiras podem ter letras e números, e as duas últimas são dígitos verificadores, sempre numéricos."],
+      ["Como é calculado o dígito do CNPJ com letras?", "Pelo mesmo módulo 11. Cada caractere vale o seu código ASCII menos 48, então o A vale 17 e os números mantêm o próprio valor."],
+      ["Os CNPJs antigos mudaram?", "Não. Os CNPJs só com números continuam válidos, e o novo formato vale para novas inscrições."],
+      ["Como ver os dados de uma empresa?", "Use a página Verificar empresa, que consulta os dados públicos pelo CNPJ."],
     ],
   },
   "/person": {
@@ -205,6 +234,19 @@ export const SEO = {
     ],
     faq: [
       ["Os dados correspondem a escolas reais?", "Não. São dados aleatórios para testes."],
+    ],
+  },
+  "/massa-de-teste": {
+    title: "Gerador de massa de teste em SQL, CSV, Excel e JSON",
+    description: "Monte uma massa de dados fictícios: escolha campos, ordem e nomes das colunas e gere INSERT para SQL Server, PostgreSQL ou MySQL, CSV, Excel ou JSON.",
+    intro: [
+      "Escolha o tipo de dado (pessoa, empresa, cartão, veículo ou escola), marque os campos, mude a ordem e renomeie as colunas para combinar com a sua tabela.",
+      "No formato SQL, a ferramenta monta o INSERT para SQL Server, PostgreSQL ou MySQL, com os textos tratados e as datas no formato AAAA-MM-DD.",
+    ],
+    faq: [
+      ["Os dados da massa de teste são reais?", "Não. São dados fictícios, com CPF e CNPJ válidos só no formato, para uso em ambientes de teste."],
+      ["Quantos registros posso gerar?", "Sem conta, você monta a configuração e vê a prévia com 1 registro. Com o Premium, gera até 500 registros por vez e baixa o arquivo."],
+      ["O arquivo cria a tabela?", "Não. Ele traz só o INSERT. A tabela precisa existir com as colunas escolhidas."],
     ],
   },
   "/texto": {

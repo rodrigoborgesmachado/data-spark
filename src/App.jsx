@@ -14,6 +14,8 @@ import Ipva from "./pages/Ipva/Ipva.jsx";
 import TextTools from "./pages/TextTools/TextTools.jsx";
 import MarkdownRenderer from "./pages/MarkdownRenderer/MarkdownRenderer.jsx";
 import PasswordGenerator from "./pages/PasswordGenerator/PasswordGenerator.jsx";
+import DocumentTool from "./pages/DocumentTool/DocumentTool.jsx";
+import TestData from "./pages/TestData/TestData.jsx";
 import GuidGenerator from "./pages/GuidGenerator/GuidGenerator.jsx";
 import JsonFormatter from "./pages/JsonFormatter/JsonFormatter.jsx";
 import DateCalculator from "./pages/DateCalculator/DateCalculator.jsx";
@@ -131,6 +133,18 @@ export default function App() {
                   key={r.path}
                   path={r.path}
                   element={<PasswordGenerator title={r.title} />}
+                />
+              ) : r.path === "/cpf" || r.path === "/cnpj" ? (
+                <Route
+                  key={r.path}
+                  path={r.path}
+                  element={<DocumentTool key={r.path} type={r.path.slice(1)} title={r.title} />}
+                />
+              ) : r.path === "/massa-de-teste" ? (
+                <Route
+                  key={r.path}
+                  path={r.path}
+                  element={<TestData title={r.title} />}
                 />
               ) : r.path === "/guid" ? (
                 <Route

@@ -2,10 +2,13 @@ import { EmptyState, ErrorState, LoadingState } from "../../components/Feedback"
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
-import { useState } from "react";
-import { fetchCnjCommunications } from "../../services/api";
-import PremiumNotice from "../../components/PremiumNotice";
+import { useEffect, useState } from "react";
+import { fetchCnjCommunications, fetchCnjCourts } from "../../services/api";
+import UsageLimit from "../../components/UsageLimit";
 import { useDailyLimit } from "../../auth/usage";
+
+const PAGE_SIZE = 10;
+const STATES = ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"];
 
 function formatDateLabel(value) {
   if (!value) return "";
@@ -36,6 +39,11 @@ function listNames(items) {
 export default function Cnj() {
   const usage = useDailyLimit("cnj");
   const [oab, setOab] = useState("");
+  const [state, setState] = useState("");
+  const [court, setCourt] = useState("");
+  const [courts, setCourts] = useState([]);
+  const [courtsFailed, setCourtsFailed] = useState(false);
+  const [search, setSearch] = useState(null);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [loading, setLoading] = useState(false);
@@ -44,23 +52,50 @@ export default function Cnj() {
 
   const hasResults = Array.isArray(payload?.items) && payload.items.length > 0;
 
+  const totalPages = Math.ceil((payload?.count || 0) / PAGE_SIZE);
+
+  useEffect(() => {
+    fetchCnjCourts().then(setCourts).catch(() => setCourtsFailed(true));
+  }, []);
+
+  async function loadPage(query, page) {
+    const data = await fetchCnjCommunications({ ...query, pagina: page, itensPorPagina: PAGE_SIZE });
+    setPayload({
+      ...data,
+      items: Array.isArray(data?.items) ? data.items : [],
+    });
+    setSearch({ query, page });
+  }
+
+  const handlePage = async (page) => {
+    try {
+      setError("");
+      setLoading(true);
+      await loadPage(search.query, page);
+    } catch (err) {
+      usage.fail(err);
+      setError(err?.message || "Erro ao consultar comunicacoes.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!usage.allow()) return;
     try {
       setError("");
       setLoading(true);
-      const data = await fetchCnjCommunications({
+      await loadPage({
         numeroOab: oab,
+        ufOab: state,
         dataInicio: startDate,
         dataFim: endDate,
-        siglaTribunal: 'TJMG'
-      });
-      setPayload({
-        ...data,
-        items: Array.isArray(data?.items) ? data.items : [],
-      });
+        siglaTribunal: court,
+      }, 1);
+      usage.count();
     } catch (err) {
+      usage.fail(err);
       setPayload(null);
       setError(err?.message || "Erro ao consultar comunicacoes.");
     } finally {
@@ -71,7 +106,7 @@ export default function Cnj() {
   return (
     <section className="verify">
       <PageHeader eyebrow="Consulta CNJ" title="Comunicacoes por OAB" description={<>
-            Consulte comunicações do TJMG pelo número da OAB e pelo período de disponibilização.
+            Consulte comunicações processuais em todos os tribunais pelo número da OAB e pelo período de disponibilização.
           </>} />
 
       <Form className="form" onSubmit={handleSubmit}>
@@ -87,8 +122,36 @@ export default function Cnj() {
               inputMode="numeric"
               autoComplete="off"
             />
+            <Form.Select
+              id="uf-oab"
+              aria-label="UF da OAB"
+              className="input tool-select"
+              value={state}
+              onChange={(e) => setState(e.target.value)}
+            >
+              <option value="" disabled hidden>UF da OAB</option>
+              {STATES.map((uf) => <option key={uf} value={uf}>{uf}</option>)}
+            </Form.Select>
           </div>
-          <p className="hint">Somente os numeros, sem UF ou barras.</p>
+          <p className="hint">Informe só os números e escolha a UF da inscrição, porque o mesmo número pode existir em outros estados.</p>
+        </div>
+
+        <div className="form__group">
+          <label htmlFor="tribunal">Tribunal</label>
+          <Form.Select
+            id="tribunal"
+            className="input tool-select"
+            value={court}
+            onChange={(e) => setCourt(e.target.value)}
+          >
+            <option value="">Todos os tribunais</option>
+            {courts.map((group) => (
+              <optgroup key={group.name} label={group.name}>
+                {group.courts.map((item) => <option key={item.code} value={item.code}>{item.code} - {item.name}</option>)}
+              </optgroup>
+            ))}
+          </Form.Select>
+          {courtsFailed && <p className="hint">Não foi possível carregar a lista de tribunais. Você ainda pode consultar em todos eles.</p>}
         </div>
 
         <div className="form__group">
@@ -113,7 +176,7 @@ export default function Cnj() {
             <Button
               className="btn"
               type="submit"
-              disabled={loading || !oab || !startDate || !endDate}
+              disabled={loading || !oab || !state || !startDate || !endDate}
             >
               {loading ? "Consultando..." : "Consultar"}
             </Button>
@@ -124,7 +187,7 @@ export default function Cnj() {
         </div>
       </Form>
 
-      {usage.blocked && <PremiumNotice limit={usage.limit} />}
+      <UsageLimit usage={usage} />
       {error && <ErrorState>{error}</ErrorState>}
       {loading && <LoadingState>Consultando CNJ...</LoadingState>}
 
@@ -218,6 +281,14 @@ export default function Cnj() {
                   </div>
                 );
               })}
+            </div>
+          )}
+
+          {totalPages > 1 && (
+            <div className="actions">
+              <Button type="button" variant="outline-secondary" disabled={search.page <= 1} onClick={() => handlePage(search.page - 1)}>Anterior</Button>
+              <span className="muted">Página {search.page} de {totalPages}</span>
+              <Button type="button" variant="outline-secondary" disabled={search.page >= totalPages} onClick={() => handlePage(search.page + 1)}>Próxima</Button>
             </div>
           )}
         </div>

@@ -8,7 +8,7 @@ import compressionLibraryUrl from "browser-image-compression/dist/browser-image-
 import PageHeader from "../../components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "../../components/Feedback";
 import { downloadName, formatSize, FORMATS, getDimensions, validateImage } from "./imageUtils";
-import PremiumNotice from "../../components/PremiumNotice";
+import UsageLimit from "../../components/UsageLimit";
 import { useDailyLimit } from "../../auth/usage";
 
 const PRESETS = [
@@ -101,6 +101,7 @@ export default function ImageCompressor({ title = "Compressor de Imagens" }) {
       const url = URL.createObjectURL(file);
       urlsRef.current.result = url;
       setResult({ file, url, ...dimensions });
+      usage.count();
     } catch (err) {
       if (!controller.signal.aborted) setError(err?.message?.startsWith("O navegador não conseguiu") ? err.message : "Não foi possível comprimir a imagem. Tente uma resolução menor ou outro formato de saída.");
     } finally {
@@ -126,7 +127,7 @@ export default function ImageCompressor({ title = "Compressor de Imagens" }) {
     </div>
 
     {busy === "reading" && <LoadingState>Lendo imagem…</LoadingState>}
-    {usage.blocked && <PremiumNotice limit={usage.limit} />}
+    <UsageLimit usage={usage} />
     {error && <ErrorState>{error}</ErrorState>}
 
     {source && <>

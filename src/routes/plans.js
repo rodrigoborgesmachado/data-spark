@@ -13,9 +13,11 @@ export const LIMITS = {
 };
 export const FREE_VIDEO_MAX_MB = 50;
 export const BATCH_MAX = 500;
+export const FREE_DOCUMENTS_MAX = 10;
 
 export const FREE_LIMITS = [
-  ["Geradores de dados", "1 registro por vez, até 10 por dia"],
+  ["Geradores de dados e Massa de teste", "1 registro por vez, até 10 por dia"],
+  ["Gerador de CPF e CNPJ", `até ${FREE_DOCUMENTS_MAX} por vez, sem limite diário`],
   ["Consulta de CNPJ e Consulta CNJ", "até 5 consultas por dia"],
   ["Compressor de imagens", "até 5 imagens por dia"],
   ["Compressor de vídeos", "vídeos de até 50 MB"],
@@ -25,6 +27,8 @@ export const FREE_LIMITS = [
 export const PREMIUM_FEATURES = [
   "Todas as ferramentas sem limite diário",
   "Geração de dados em lote, com exportação em CSV, JSON e Excel",
-  "Lista de compras, favoritos e histórico salvos na nuvem, em qualquer dispositivo",
+  `Até ${BATCH_MAX} CPFs ou CNPJs por vez e validação de listas e planilhas`,
+  "Massa de teste com escolha de campos e exportação em SQL",
+  "Lista de compras, favoritos, histórico e modelos salvos na nuvem, em qualquer dispositivo",
   "Analisador de relatórios do Mobills",
 ];

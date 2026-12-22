@@ -3,13 +3,14 @@ import { ROUTES } from "../../routes/config";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { Link } from "react-router-dom";
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { getFirstObject, getList } from "../../services/api";
-import PremiumNotice from "../../components/PremiumNotice";
+import UsageLimit from "../../components/UsageLimit";
 import { useAuth } from "../../auth/AuthContext";
 import { useDailyLimit } from "../../auth/usage";
 import { BATCH_MAX } from "../../routes/plans";
 import { downloadCsv, downloadJson, downloadXlsx } from "../../utils/exportData";
+import { EXAMPLES } from "./examples";
 
 /**
  * Reusable dynamic page:
@@ -22,37 +23,32 @@ export default function RandomInfoPage({
   params = { qt: 1 },
   title = "Informacoes",
 }) {
-  const [entity, setEntity] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [entity, setEntity] = useState(EXAMPLES[path] ?? null);
+  const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
   const { premium } = useAuth();
   const usage = useDailyLimit("generators");
   const [quantity, setQuantity] = useState("100");
   const [batch, setBatch] = useState(null);
   const [batchState, setBatchState] = useState({ busy: false, error: "" });
+  const isExample = entity === EXAMPLES[path];
   const fileName = path.split("/").filter(Boolean).at(-2) || "dados";
 
   async function load() {
-    if (!usage.allow()) {
-      setLoading(false);
-      return;
-    }
+    if (!usage.allow()) return;
     try {
       setErr("");
       setLoading(true);
       const obj = await getFirstObject(path, params);
       setEntity(obj ?? {});
+      usage.count();
     } catch (e) {
+      usage.fail(e);
       setErr(e.message || "Erro ao carregar dados");
     } finally {
       setLoading(false);
     }
   }
-
-  useEffect(() => {
-    load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path, JSON.stringify(params)]);
 
   async function generateBatch(event) {
     event.preventDefault();
@@ -105,7 +101,7 @@ export default function RandomInfoPage({
         <div><p className="eyebrow">Geradores de dados</p><h1 className="page-title">{title}</h1><p className="muted">{ROUTES.find((route) => route.apiPath === path)?.description}</p></div>
         <div className="actions">
           <Button className="btn" onClick={load} disabled={loading}>
-            {loading ? "Gerando..." : "Gerar novamente"}
+            {loading ? "Gerando..." : isExample ? "Gerar dados" : "Gerar novamente"}
           </Button>
           {entity && (
             <Button variant="outline-secondary"
@@ -118,7 +114,7 @@ export default function RandomInfoPage({
         </div>
       </header>
 
-      {usage.blocked && <PremiumNotice limit={usage.limit} />}
+      <UsageLimit usage={usage} />
       {err && <ErrorState>{err}</ErrorState>}
       {loading && <LoadingState>Carregando...</LoadingState>}
 
@@ -126,6 +122,7 @@ export default function RandomInfoPage({
 
       {!loading && entity && pairs.length > 0 && (
         <>
+          {isExample && <p className="hint"><span className="pill">Exemplo</span> Clique em "Gerar dados" para criar um registro novo.</p>}
           <ul className="kv">
             {pairs.map(([key, value]) => (
               <li key={key} className="kv__row">

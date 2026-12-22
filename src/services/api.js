@@ -1,4 +1,5 @@
 import { loadSession } from "./auth";
+import { isValidCnpj, normalizeCnpj } from "../utils/cnpj";
 
 const BASE_URL = "https://apisunsale.azurewebsites.net";
 const LIMIT_STATUS = [402, 429];
@@ -10,7 +11,7 @@ function withSession(headers) {
 
 async function limitError(res, fallback) {
   const data = LIMIT_STATUS.includes(res.status) ? await res.json().catch(() => null) : null;
-  return new Error(data?.message || fallback);
+  return Object.assign(new Error(data?.message || fallback), { limitReached: data?.success === false });
 }
 
 /**
@@ -40,13 +41,14 @@ export async function getList(path, params = {}) {
 
 /**
  * Fetch company data by CNPJ using backend proxy (ReceitaWS).
- * Accepts formatted CNPJ and strips non-digits before querying.
+ * Accepts formatted CNPJ, numeric or alphanumeric, and strips punctuation before querying.
  */
 export async function fetchCompanyByCnpj(rawCnpj) {
-  const cnpj = String(rawCnpj ?? "").replace(/\D/g, "");
+  const cnpj = normalizeCnpj(rawCnpj);
 
   if (!cnpj) throw new Error("Informe um CNPJ.");
-  if (cnpj.length !== 14) throw new Error("CNPJ deve ter 14 digitos.");
+  if (cnpj.length !== 14) throw new Error("CNPJ deve ter 14 caracteres.");
+  if (!isValidCnpj(cnpj)) throw new Error("CNPJ inválido. Confira os caracteres digitados.");
 
   const url = `${BASE_URL}/api/ReceitaCnpj/${cnpj}`;
   const res = await fetch(url, { headers: withSession({ accept: "application/json" }) });
@@ -201,18 +203,32 @@ export async function fetchFipePrice(brandCode, modelCode, yearCode, type = "car
 }
 
 /**
+ * Tribunais da API de comunicacoes do CNJ, agrupados por estado.
+ */
+export async function fetchCnjCourts() {
+  const res = await fetch("https://comunicaapi.pje.jus.br/api/v1/comunicacao/tribunal", { headers: { accept: "application/json" } });
+  if (!res.ok) throw new Error(`Erro ao buscar tribunais (${res.status}).`);
+  const data = await res.json();
+  return data
+    .map((state) => ({ name: state.nomeEstado, courts: state.instituicoes.map(({ sigla, nome }) => ({ code: sigla, name: nome })) }))
+    .sort((a, b) => (b.name === "Nacional") - (a.name === "Nacional") || a.name.localeCompare(b.name, "pt-BR"));
+}
+
+/**
  * Consulta comunicacoes CNJ por numero da OAB e intervalo de datas.
  */
 export async function fetchCnjCommunications({
   numeroOab,
   dataInicio,
   dataFim,
+  ufOab,
   siglaTribunal,
   pagina = 1,
   itensPorPagina = 10,
 }) {
   const oab = String(numeroOab ?? "").replace(/\D/g, "");
   if (!oab) throw new Error("Informe o numero da OAB.");
+  if (!ufOab) throw new Error("Informe a UF da OAB.");
   if (!dataInicio || !dataFim) {
     throw new Error("Informe data inicial e final.");
   }
@@ -221,14 +237,18 @@ export async function fetchCnjCommunications({
     numeroOab: oab,
     dataDisponibilizacaoInicio: dataInicio,
     dataDisponibilizacaoFim: dataFim,
-    siglaTribunal: siglaTribunal,
+    ufOab,
     pagina: String(pagina),
     itensPorPagina: String(itensPorPagina),
   });
 
-  const proxyParams = new URLSearchParams({ dataInicio, dataFim, siglaTribunal, pagina: String(pagina), itensPorPagina: String(itensPorPagina) });
+  const proxyParams = new URLSearchParams({ dataInicio, dataFim, ufOab, pagina: String(pagina), itensPorPagina: String(itensPorPagina) });
+  if (siglaTribunal) [params, proxyParams].forEach((item) => item.set("siglaTribunal", siglaTribunal));
   let res = await fetch(`${BASE_URL}/api/Cnj/${oab}?${proxyParams}`, { headers: withSession({ accept: "application/json" }) }).catch(() => null);
-  if (res && !res.ok && LIMIT_STATUS.includes(res.status)) throw await limitError(res, `Erro na consulta (${res.status}).`);
+  if (res && LIMIT_STATUS.includes(res.status)) {
+    const error = await limitError(res, `Erro na consulta (${res.status}).`);
+    if (error.limitReached) throw error;
+  }
   if (!res?.ok) res = await fetch(`https://comunicaapi.pje.jus.br/api/v1/comunicacao?${params.toString()}`, { headers: { accept: "application/json" } });
   if (!res.ok) {
     throw new Error(`Erro na consulta (${res.status}).`);

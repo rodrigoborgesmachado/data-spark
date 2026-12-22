@@ -1,7 +1,7 @@
 import { fetchUserData, saveUserData } from "../services/auth";
 
 export const CLOUD_EVENT = "dataspark:cloud";
-const KEYS = { favorites: "dataSpark.favorites.v1", shoppingList: "dataSpark.shoppingList.v1" };
+const KEYS = { favorites: "dataSpark.favorites.v1", shoppingList: "dataSpark.shoppingList.v1", dataTemplates: "dataSpark.dataTemplates.v1" };
 let sync = { token: "", version: 0, data: {}, timer: null };
 
 function readLocal(name) {
