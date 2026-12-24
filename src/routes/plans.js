@@ -1,5 +1,5 @@
 export const CONTACT_EMAIL = "rodrigomachado@sunsalesystem.com";
-export const LEGAL_UPDATED_AT = "21 de dezembro de 2026";
+export const LEGAL_UPDATED_AT = "24 de dezembro de 2026";
 
 export const PREMIUM = { price: "R$ 10", days: 365 };
 
@@ -14,6 +14,7 @@ export const LIMITS = {
 export const FREE_VIDEO_MAX_MB = 50;
 export const BATCH_MAX = 500;
 export const FREE_DOCUMENTS_MAX = 10;
+export const AI_ANALYSES_PER_MONTH = 5;
 
 export const FREE_LIMITS = [
   ["Geradores de dados e Massa de teste", "1 registro por vez, até 10 por dia"],
@@ -30,5 +31,5 @@ export const PREMIUM_FEATURES = [
   `Até ${BATCH_MAX} CPFs ou CNPJs por vez e validação de listas e planilhas`,
   "Massa de teste com escolha de campos e exportação em SQL",
   "Lista de compras, favoritos, histórico e modelos salvos na nuvem, em qualquer dispositivo",
-  "Analisador de relatórios do Mobills",
+  `Analisador de relatórios do Mobills, com até ${AI_ANALYSES_PER_MONTH} análises com IA por mês`,
 ];

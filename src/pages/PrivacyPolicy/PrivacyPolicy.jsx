@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
         <h2>2. O que fica só no seu navegador</h2>
         <p>Boa parte das ferramentas funciona inteiramente no seu dispositivo:</p>
         <ul>
-          <li>imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no navegador e nunca são enviados a servidores;</li>
+          <li>imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no navegador, e os arquivos nunca são enviados a servidores;</li>
           <li>textos, JSON, senhas e GUIDs gerados, e os números das ferramentas de CPF e CNPJ, não são enviados nem armazenados;</li>
           <li>tema, favoritos e listas de compras ficam salvos no armazenamento local (localStorage) do navegador, e você pode apagá-los limpando os dados do site.</li>
         </ul>
@@ -27,6 +27,17 @@ export default function PrivacyPolicy() {
           ano ou veículo) é enviado à API da SunSale System ou diretamente ao
           serviço público consultado: ReceitaWS, ViaCEP, BrasilAPI, IBGE, FIPE
           e CNJ. Esses serviços seguem as próprias políticas de privacidade.
+        </p>
+
+        <h3>Análise com IA do Mobills</h3>
+        <p>
+          A análise com IA é opcional e só acontece com a sua autorização. Ela
+          envia à API da SunSale System e à OpenAI, que pode processar os dados
+          fora do Brasil, os totais por mês e por categoria, as possíveis
+          recorrências e os maiores gastos do período, com a descrição deles.
+          A planilha e o nome das contas não são enviados. A SunSale System
+          não grava esses dados: guarda apenas o código do usuário e a data de cada
+          análise, para controlar o limite mensal.
         </p>
 
         <h2>4. Conta</h2>
@@ -66,6 +77,7 @@ export default function PrivacyPolicy() {
         <ul>
           <li>execução do contrato: manter a conta e liberar o Premium contratado;</li>
           <li>cumprimento de obrigação legal: guardar registros de pagamento e de acesso pelo prazo exigido em lei;</li>
+          <li>consentimento: enviar os dados da análise com IA do Mobills;</li>
           <li>legítimo interesse: segurança, prevenção de fraudes e melhoria da plataforma.</li>
         </ul>
 
@@ -74,8 +86,8 @@ export default function PrivacyPolicy() {
           O Data Spark não vende dados pessoais. Os dados são compartilhados
           apenas com quem é necessário para o serviço funcionar: o Asaas
           (pagamentos), a Microsoft Azure (hospedagem), o Google (estatísticas
-          de acesso) e os serviços públicos consultados, além de autoridades
-          quando exigido por lei.
+          de acesso), a OpenAI (análise com IA, quando autorizada) e os serviços
+          públicos consultados, além de autoridades quando exigido por lei.
         </p>
 
         <h2>10. Cookies, estatísticas e anúncios</h2>

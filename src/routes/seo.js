@@ -11,7 +11,7 @@ const FAQ_GROUPS = [
   ["Uso das ferramentas", [
     ["Preciso criar conta para usar o Data Spark?", "Não. Todas as ferramentas abrem e funcionam sem conta. A conta só é necessária para contratar o Premium."],
     ["Os dados gerados são reais?", "Não. CPF, CNPJ, cartões e demais dados são fictícios, com formato válido, e servem apenas para testar sistemas. Usá-los em cadastros reais pode ser crime."],
-    ["Meus arquivos são enviados para algum servidor?", "Não. Imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no seu navegador e não saem do seu dispositivo."],
+    ["Meus arquivos são enviados para algum servidor?", "Não. Imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no seu navegador e não saem do seu dispositivo. Só a análise com IA do Mobills, que é opcional, envia totais e alguns gastos, depois da sua autorização."],
     ["De onde vêm as consultas?", "De fontes públicas: Receita Federal (CNPJ), ViaCEP, BrasilAPI, IBGE, tabela FIPE e a API de comunicações processuais do CNJ. Para fins oficiais, confira na fonte original."],
     ["Uma consulta não funcionou. O que fazer?", "Os serviços públicos às vezes ficam fora do ar. Tente de novo em alguns minutos e, se continuar, fale com a gente pela página de Contato."],
   ]],
@@ -341,12 +341,13 @@ export const SEO = {
   },
   "/ferramentas/analisador-mobills": {
     title: "Analisador de relatórios do Mobills: gastos por categoria",
-    description: "Importe a planilha exportada do Mobills e veja gastos por categoria, mês e conta em gráficos, com a planilha processada no navegador.",
+    description: "Importe a planilha exportada do Mobills e veja gastos por categoria, mês e conta em gráficos, com resumo e dicas de economia por IA.",
     intro: [
       "Arraste a planilha exportada do Mobills (.xlsx ou .csv) para ver o resumo das suas finanças: gastos por categoria, evolução mensal, contas e possíveis lançamentos duplicados.",
-      "O arquivo é lido no seu navegador e não é enviado a servidores.",
+      "O arquivo é lido no seu navegador e não é enviado a servidores. Se quiser, a análise com IA resume os últimos 3, 6 ou 12 meses e sugere onde gastar menos.",
     ],
     faq: [
+      ["O que é enviado na análise com IA?", "Só depois da sua autorização: totais por mês e por categoria, possíveis recorrências e os maiores gastos, com a descrição deles. A planilha e o nome das contas não são enviados, e você vê tudo antes de autorizar."],
       ["Quais formatos são aceitos?", "Arquivos .xlsx e .csv exportados do Mobills. Arquivos .xls antigos são recusados por segurança."],
     ],
   },

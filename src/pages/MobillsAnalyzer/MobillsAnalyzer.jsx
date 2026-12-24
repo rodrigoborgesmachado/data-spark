@@ -3,6 +3,7 @@ import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
+import AiAnalysisPanel from "./AiAnalysisPanel";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -164,7 +165,7 @@ function UploadPanel({ status, error, hasData, onFile, onClear }) {
         <p className="eyebrow">Importação local</p>
         <h2 className="panel__title">Arraste a planilha do Mobills</h2>
         <p className="muted">
-          Seus dados são processados localmente e não são enviados para nenhum servidor.
+          A planilha é lida no seu navegador e não é enviada a servidores. A análise com IA é opcional e envia só totais e alguns gastos, com a sua autorização.
         </p>
         <p className="hint">Formatos aceitos: .xlsx e .csv. Arquivos .xls antigos são recusados por seguranca.</p>
       </div>
@@ -988,6 +989,7 @@ export default function MobillsAnalyzer({ title = "Analisador Mobills" }) {
             onClear={() => setFilters(createInitialFilters(transactions))}
           />
           <MetricsCards metrics={metrics} />
+          <AiAnalysisPanel transactions={transactions} />
           <ChartsPanel
             filteredTransactions={filteredTransactions}
             previousTransactions={previousTransactions}

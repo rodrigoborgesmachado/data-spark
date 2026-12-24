@@ -66,6 +66,27 @@ export async function fetchCompanyByCnpj(rawCnpj) {
 }
 
 /**
+ * Resumo e dicas de economia com IA a partir dos totais do Mobills.
+ */
+export async function fetchSpendingAnalysis(payload) {
+  let res;
+  try {
+    res = await fetch(`${BASE_URL}/api/AnaliseGastos`, {
+      method: "POST",
+      headers: withSession({ accept: "application/json", "Content-Type": "application/json" }),
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error("Não foi possível conectar ao servidor. Tente novamente.");
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new Error(data?.message || (res.status === 429 ? "Muitas tentativas seguidas. Aguarde um minuto e tente de novo." : "Não foi possível gerar a análise. Tente novamente."));
+  }
+  return data;
+}
+
+/**
  * Fetch national ranking of names (IBGE).
  */
 export async function fetchNameRanking() {

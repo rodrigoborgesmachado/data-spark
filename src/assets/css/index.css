@@ -558,6 +558,7 @@ textarea.form-control { min-height: 190px; resize: vertical; }
 }
 
 .mobills-details h3,
+.mobills-ai-data h3,
 .mobills-recurrences h3 {
   margin: 0;
   color: var(--text-primary);
@@ -568,6 +569,10 @@ textarea.form-control { min-height: 190px; resize: vertical; }
 .mobills-insights {
   margin: 0;
   padding-left: 20px;
+}
+
+.mobills-ai-data h3 {
+  margin-top: 12px;
 }
 
 .mobills-filters .form {
