@@ -1,5 +1,6 @@
 import ExcelJS from "exceljs/dist/exceljs.min.js";
 import { normalizeText, toIsoDate } from "./formatters.js";
+import { isAdjustment } from "./places.js";
 
 export const REQUIRED_COLUMNS = ["date", "description", "value", "category"];
 
@@ -264,7 +265,7 @@ export function parseMobillsRows(rows, fileName = "Arquivo importado", sourceShe
     const status = cellToText(getValue(row, header.columns, "status")).trim();
     const subcategory = cellToText(getValue(row, header.columns, "subcategory")).trim();
     const tagsRaw = cellToText(getValue(row, header.columns, "tags")).trim();
-    const type = value < 0 ? "expense" : value > 0 ? "income" : "neutral";
+    const type = isAdjustment(description, category) ? "adjustment" : value < 0 ? "expense" : value > 0 ? "income" : "neutral";
 
     transactions.push({
       id: `${rowNumber}-${transactions.length}`,
@@ -274,7 +275,7 @@ export function parseMobillsRows(rows, fileName = "Arquivo importado", sourceShe
       description,
       value,
       absoluteValue: Math.abs(value),
-      expenseAmount: value < 0 ? Math.abs(value) : 0,
+      expenseAmount: type === "expense" ? Math.abs(value) : 0,
       account,
       status,
       category,
@@ -313,6 +314,8 @@ export function parseMobillsRows(rows, fileName = "Arquivo importado", sourceShe
       expenses: transactions.filter((transaction) => transaction.type === "expense").length,
       incomes: transactions.filter((transaction) => transaction.type === "income").length,
       neutral: transactions.filter((transaction) => transaction.type === "neutral").length,
+      adjustments: transactions.filter((transaction) => transaction.type === "adjustment").length,
+      adjustmentsTotal: transactions.reduce((sum, transaction) => (transaction.type === "adjustment" ? sum + transaction.value : sum), 0),
       ignoredRows: ignoredRows.length + counters.emptyRows + counters.totalizationRows,
       ignoredDetails: ignoredRows,
       duplicateGroups,

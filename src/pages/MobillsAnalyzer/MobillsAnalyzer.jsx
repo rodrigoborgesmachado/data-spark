@@ -4,6 +4,7 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import PageHeader from "../../components/PageHeader";
 import AiAnalysisPanel from "./AiAnalysisPanel";
+import LeaksPanel from "./LeaksPanel";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -76,6 +77,7 @@ const TYPE_LABELS = {
   expense: "Despesa",
   income: "Entrada/estorno",
   neutral: "Neutro",
+  adjustment: "Ajuste",
 };
 
 const EMPTY_IMPORT = {
@@ -220,6 +222,7 @@ function ImportQuality({ result }) {
     ["lançamentos válidos", formatNumber(quality.validRows)],
     ["Despesas", formatNumber(quality.expenses)],
     ["Entradas/estornos", formatNumber(quality.incomes)],
+    ["Ajustes fora do gasto", `${formatNumber(quality.adjustments)} (${formatMoney(Math.abs(quality.adjustmentsTotal))})`],
     ["Linhas ignoradas", formatNumber(quality.ignoredRows)],
     ["Datas inválidas", formatNumber(quality.invalidDates)],
     ["Valores inválidos", formatNumber(quality.invalidValues)],
@@ -347,6 +350,7 @@ function FiltersPanel({ filters, options, filteredCount, onChange, onPreset, onC
             <Form.Select id="filter-type" className="tool-select" value={filters.type} onChange={(event) => update("type", event.target.value)}>
               <option value="expense">Despesas</option>
               <option value="income">Entradas/estornos</option>
+              <option value="adjustment">Ajustes de saldo e fatura</option>
               <option value="all">Todos</option>
             </Form.Select>
           </Field>
@@ -708,7 +712,7 @@ function InsightsPanel({ insights, recurrences }) {
           <div className="mobills-mini-table">
             {recurrences.map((item) => (
               <span key={item.description}>
-                {item.description}: {formatMoney(item.average)} médio em {item.months} meses
+                {item.description}: {formatMoney(item.monthly)} por mês, em {item.months} meses
               </span>
             ))}
           </div>
@@ -990,6 +994,7 @@ export default function MobillsAnalyzer({ title = "Analisador Mobills" }) {
           />
           <MetricsCards metrics={metrics} />
           <AiAnalysisPanel transactions={transactions} />
+          <LeaksPanel transactions={filteredTransactions} />
           <ChartsPanel
             filteredTransactions={filteredTransactions}
             previousTransactions={previousTransactions}

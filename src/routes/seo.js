@@ -344,10 +344,11 @@ export const SEO = {
     description: "Importe a planilha exportada do Mobills e veja gastos por categoria, mês e conta em gráficos, com resumo e dicas de economia por IA.",
     intro: [
       "Arraste a planilha exportada do Mobills (.xlsx ou .csv) para ver o resumo das suas finanças: gastos por categoria, evolução mensal, contas e possíveis lançamentos duplicados.",
-      "O arquivo é lido no seu navegador e não é enviado a servidores. Se quiser, a análise com IA resume os últimos 3, 6 ou 12 meses e sugere onde gastar menos.",
+      "O arquivo é lido no seu navegador e não é enviado a servidores. Se quiser, a análise com IA resume os últimos 3, 6 ou 12 meses, propõe categorias mais claras e sugere onde gastar menos.",
     ],
     faq: [
-      ["O que é enviado na análise com IA?", "Só depois da sua autorização: totais por mês e por categoria, possíveis recorrências e os maiores gastos, com a descrição deles. A planilha e o nome das contas não são enviados, e você vê tudo antes de autorizar."],
+      ["O que é enviado na análise com IA?", "Só depois da sua autorização: totais por mês e por categoria, possíveis recorrências, lugares em que você mais gasta e os maiores gastos, com a descrição deles. A planilha e o nome das contas não são enviados. Você vê tudo antes de autorizar e pode retirar nomes."],
+      ["O que a análise com IA mostra?", "Ela separa os gastos únicos do dia a dia, sugere uma organização melhor das categorias, refaz o período nessa organização e indica onde dá para economizar por mês e por ano. Não cria metas nem orçamento."],
       ["Quais formatos são aceitos?", "Arquivos .xlsx e .csv exportados do Mobills. Arquivos .xls antigos são recusados por segurança."],
     ],
   },

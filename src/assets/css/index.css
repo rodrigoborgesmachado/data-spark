@@ -963,3 +963,54 @@ textarea.form-control { min-height: 190px; resize: vertical; }
 
 .modal-content { background: var(--surface); border-color: var(--border); border-radius: var(--radius); }
 .modal-title { font-size: 20px; }
+
+.mobills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mobills-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 10px;
+  color: var(--text-secondary);
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.mobills-chips button.is-off {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.mobills-ai-table {
+  overflow-x: auto;
+}
+
+.mobills-ai-table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.mobills-ai-table th,
+.mobills-ai-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mobills-ai-table th.is-number,
+.mobills-ai-table td.is-number {
+  text-align: right;
+  white-space: nowrap;
+}

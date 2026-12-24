@@ -34,10 +34,13 @@ export default function PrivacyPolicy() {
           A análise com IA é opcional e só acontece com a sua autorização. Ela
           envia à API da SunSale System e à OpenAI, que pode processar os dados
           fora do Brasil, os totais por mês e por categoria, as possíveis
-          recorrências e os maiores gastos do período, com a descrição deles.
+          recorrências, os lugares em que você mais gasta e os maiores gastos do
+          período, com a descrição deles. Você pode retirar nomes antes do envio.
           A planilha e o nome das contas não são enviados. A SunSale System
           não grava esses dados: guarda apenas o código do usuário e a data de cada
-          análise, para controlar o limite mensal.
+          análise, para controlar o limite mensal. As dicas e os grupos que você
+          corrigir ficam salvos só no seu navegador, para comparar com a próxima
+          planilha, e podem ser apagados na própria página.
         </p>
 
         <h2>4. Conta</h2>

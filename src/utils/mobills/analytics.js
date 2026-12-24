@@ -9,6 +9,7 @@ import {
   normalizeText,
   toIsoDate,
 } from "./formatters.js";
+import { cleanMerchant, placeKey } from "./places.js";
 
 export const DEFAULT_FILTERS = {
   startDate: "",
@@ -371,27 +372,35 @@ export function detectOutliers(transactions) {
   return new Set(expenses.filter((transaction) => transaction.expenseAmount > threshold).map((transaction) => transaction.id));
 }
 
-export function detectRecurrences(transactions) {
+export function detectRecurrences(transactions, limit = 8) {
   const expenses = getExpenses(transactions);
 
-  return Array.from(groupBy(expenses, (transaction) => normalizeDescription(transaction.description)).entries())
-    .map(([description, items]) => {
+  return Array.from(groupBy(expenses, (transaction) => placeKey(transaction.description)).entries())
+    .map(([key, group]) => {
+      const items = [...group].sort((a, b) => a.date - b.date);
       const months = new Set(items.map((item) => getMonthKey(item.date)));
       const values = items.map((item) => item.expenseAmount);
       const average = values.reduce((sum, value) => sum + value, 0) / values.length;
-      const closeValues = values.filter((value) => Math.abs(value - average) <= Math.max(5, average * 0.1));
+      const steady = values.filter((value, index) => index > 0 && Math.abs(value - values[index - 1]) <= Math.max(2, value * 0.1));
+      const span = monthsBetween(items[0].date, items.at(-1).date);
 
       return {
-        description: items[0]?.description ?? description,
+        key,
+        description: cleanMerchant(items[0].description),
+        category: items.at(-1).category,
+        firstValue: values[0],
+        lastValue: values.at(-1),
+        lastMonth: getMonthKey(items.at(-1).date),
+        monthly: (average * items.length) / months.size,
         months: months.size,
         count: items.length,
         average,
-        isRecurring: months.size >= 3 && closeValues.length >= Math.min(3, values.length),
+        isRecurring: months.size >= 3 && values.length / months.size <= 5.5 && months.size / span >= 0.75 && steady.length / (values.length - 1) >= 0.6,
       };
     })
     .filter((item) => item.isRecurring)
-    .sort((a, b) => b.average - a.average)
-    .slice(0, 8);
+    .sort((a, b) => b.monthly - a.monthly)
+    .slice(0, limit);
 }
 
 function getCategoryMovements(currentTransactions, previousTransactions) {
