@@ -11,7 +11,7 @@ const FAQ_GROUPS = [
   ["Uso das ferramentas", [
     ["Preciso criar conta para usar o Data Spark?", "Não. Todas as ferramentas abrem e funcionam sem conta. A conta só é necessária para contratar o Premium."],
     ["Os dados gerados são reais?", "Não. CPF, CNPJ, cartões e demais dados são fictícios, com formato válido, e servem apenas para testar sistemas. Usá-los em cadastros reais pode ser crime."],
-    ["Meus arquivos são enviados para algum servidor?", "Não. Imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no seu navegador e não saem do seu dispositivo. Só a análise com IA do Mobills, que é opcional, envia totais e alguns gastos, depois da sua autorização."],
+    ["Meus arquivos são enviados para algum servidor?", "Não. Imagens, vídeos, arquivos Markdown, planilhas do Mobills e faturas do cartão são processados no seu navegador e não saem do seu dispositivo. Só a análise com IA do Mobills, que é opcional, envia totais e alguns gastos, depois da sua autorização."],
     ["De onde vêm as consultas?", "De fontes públicas: Receita Federal (CNPJ), ViaCEP, BrasilAPI, IBGE, tabela FIPE e a API de comunicações processuais do CNJ. Para fins oficiais, confira na fonte original."],
     ["Uma consulta não funcionou. O que fazer?", "Os serviços públicos às vezes ficam fora do ar. Tente de novo em alguns minutos e, se continuar, fale com a gente pela página de Contato."],
   ]],
@@ -350,6 +350,20 @@ export const SEO = {
       ["O que é enviado na análise com IA?", "Só depois da sua autorização: totais por mês e por categoria, possíveis recorrências, lugares em que você mais gasta e os maiores gastos, com a descrição deles. A planilha e o nome das contas não são enviados. Você vê tudo antes de autorizar e pode retirar nomes."],
       ["O que a análise com IA mostra?", "Ela separa os gastos únicos do dia a dia, sugere uma organização melhor das categorias, refaz o período nessa organização e indica onde dá para economizar por mês e por ano. Não cria metas nem orçamento."],
       ["Quais formatos são aceitos?", "Arquivos .xlsx e .csv exportados do Mobills. Arquivos .xls antigos são recusados por segurança."],
+    ],
+  },
+  "/ferramentas/analisador-fatura": {
+    title: "Analisar fatura do cartão Nubank: gastos e parcelas futuras",
+    description: "Envie o CSV da fatura do Nubank e veja gastos por categoria, parcelas dos próximos meses, cobranças repetidas e a comparação entre faturas.",
+    intro: [
+      "Envie uma ou várias faturas do Nubank em CSV para ver para onde foi o dinheiro: categorias, estabelecimentos, parcelas que ainda vão vencer e cobranças iguais para conferir.",
+      "Com duas ou mais faturas, a ferramenta compara os meses e mostra as assinaturas e o que ficou mais caro. Os arquivos são lidos no seu navegador e não são enviados a servidores.",
+    ],
+    faq: [
+      ["Como baixar a fatura do Nubank em CSV?", "No app do Nubank, abra a fatura do cartão, escolha o mês e exporte em CSV. Cada arquivo traz um mês, e você pode enviar vários de uma vez."],
+      ["Minhas faturas ficam salvas?", "Sim, só no navegador do dispositivo. No mês seguinte, basta enviar a fatura nova. Você pode apagar uma fatura ou todas na própria página."],
+      ["Como as categorias são definidas?", "O arquivo do Nubank não traz categorias, então elas são sugeridas pelo nome do estabelecimento. Você pode corrigir, e a correção vale também para as próximas faturas."],
+      ["Funciona com outros bancos?", "Por enquanto, só com o CSV da fatura do cartão Nubank."],
     ],
   },
   "/qr-code": {

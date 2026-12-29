@@ -198,6 +198,13 @@ const routes = [
     category: "utilidades",
   },
   {
+    path: "/ferramentas/analisador-fatura",
+    type: "tools",
+    label: "Analisador de fatura",
+    title: "Analisador de fatura do cartão",
+    category: "financas",
+  },
+  {
     path: "/qr-code",
     type: "qr",
     label: "QR Code",
@@ -253,7 +260,7 @@ export const CATEGORIES = [
   { key: "geradores", label: "Geradores de dados", description: "Dados fictícios para seus testes e desenvolvimento.", icon: "shuffle" },
   { key: "utilidades", label: "Utilidades", description: "Pequenas ferramentas para simplificar o seu dia a dia.", icon: "grid" },
   { key: "ciclismo", label: "Ciclismo", description: "Entenda o seu ritmo e planeje o próximo pedal.", icon: "bicycle" },
-  { key: "financas", label: "Finanças", description: "Transforme os relatórios do Mobills em informações claras.", icon: "bar-chart" },
+  { key: "financas", label: "Finanças", description: "Transforme os relatórios do Mobills e a fatura do cartão em informações claras.", icon: "bar-chart" },
 ];
 const details = {
   "/": ["grid", "Todas as suas ferramentas em um só lugar.", "Início"],
@@ -290,6 +297,7 @@ const details = {
   "/imagem-svg": ["vector-pen", "Converta imagens JPEG, PNG e WebP em SVG vetorizado."],
   "/calculos-ciclistas": ["bicycle", "Calcule VAM, velocidade e dificuldade de rotas.", "Cálculos para ciclistas"],
   "/ferramentas/analisador-mobills": ["bar-chart", "Analise gastos e categorias dos seus relatórios."],
+  "/ferramentas/analisador-fatura": ["credit-card", "Entenda a fatura do Nubank e veja as parcelas dos próximos meses."],
 };
 export const ROUTES = routes.map((route) => {
   const [icon, description, label] = details[route.path];

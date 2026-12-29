@@ -38,6 +38,7 @@ import { ROUTES } from "./routes/config";
 import PremiumGate from "./components/PremiumGate";
 
 const MobillsAnalyzer = lazy(() => import("./pages/MobillsAnalyzer/MobillsAnalyzer.jsx"));
+const CardBillAnalyzer = lazy(() => import("./pages/CardBillAnalyzer/CardBillAnalyzer.jsx"));
 const ImageCompressor = lazy(() => import("./pages/ImageCompressor/ImageCompressor.jsx"));
 const VideoCompressor = lazy(() => import("./pages/VideoCompressor/VideoCompressor.jsx"));
 const ImageToSvg = lazy(() => import("./pages/ImageToSvg/ImageToSvg.jsx"));
@@ -115,6 +116,12 @@ export default function App() {
                   key={r.path}
                   path={r.path}
                   element={<PremiumGate title={r.title} description={r.description}><MobillsAnalyzer title={r.title} /></PremiumGate>}
+                />
+              ) : r.path === "/ferramentas/analisador-fatura" ? (
+                <Route
+                  key={r.path}
+                  path={r.path}
+                  element={<PremiumGate title={r.title} description={r.description}><CardBillAnalyzer title={r.title} /></PremiumGate>}
                 />
               ) : r.path === "/compressor-imagens" ? (
                 <Route key={r.path} path={r.path} element={<ImageCompressor title={r.title} />} />

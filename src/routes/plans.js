@@ -1,5 +1,5 @@
 export const CONTACT_EMAIL = "rodrigomachado@sunsalesystem.com";
-export const LEGAL_UPDATED_AT = "24 de dezembro de 2026";
+export const LEGAL_UPDATED_AT = "29 de dezembro de 2026";
 
 export const PREMIUM = { price: "R$ 10", days: 365 };
 
@@ -32,4 +32,5 @@ export const PREMIUM_FEATURES = [
   "Massa de teste com escolha de campos e exportação em SQL",
   "Lista de compras, favoritos, histórico e modelos salvos na nuvem, em qualquer dispositivo",
   `Analisador de relatórios do Mobills, com até ${AI_ANALYSES_PER_MONTH} análises com IA por mês`,
+  "Analisador de fatura do cartão Nubank, com parcelas futuras e comparação entre meses",
 ];

@@ -16,8 +16,9 @@ export default function PrivacyPolicy() {
         <h2>2. O que fica só no seu navegador</h2>
         <p>Boa parte das ferramentas funciona inteiramente no seu dispositivo:</p>
         <ul>
-          <li>imagens, vídeos, arquivos Markdown e planilhas do Mobills são processados no navegador, e os arquivos nunca são enviados a servidores;</li>
+          <li>imagens, vídeos, arquivos Markdown, planilhas do Mobills e faturas do cartão são processados no navegador, e os arquivos nunca são enviados a servidores;</li>
           <li>textos, JSON, senhas e GUIDs gerados, e os números das ferramentas de CPF e CNPJ, não são enviados nem armazenados;</li>
+          <li>os lançamentos das faturas do cartão e as categorias que você corrigir ficam salvos no armazenamento local do navegador, e você pode apagá-los na própria página;</li>
           <li>tema, favoritos e listas de compras ficam salvos no armazenamento local (localStorage) do navegador, e você pode apagá-los limpando os dados do site.</li>
         </ul>
 

@@ -113,6 +113,10 @@ do pacote inicial. Importação, filtros, indicadores, exportação CSV e cálcu
 continuam usando os módulos existentes em `src/utils`. QR Codes mantêm fundo branco
 para leitura e download; a interface e a prévia Markdown acompanham o tema.
 
+O analisador de fatura (`src/pages/CardBillAnalyzer` e `src/utils/cardBill`) lê o CSV
+do cartão Nubank, um arquivo por mês. As faturas e as categorias corrigidas ficam em
+`dataSpark.cardBills.v1` no localStorage.
+
 ## Validação da interface
 
 Além de `npm run lint` e `npm run build`, a revisão foi feita no Chromium em 1440 px
