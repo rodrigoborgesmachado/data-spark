@@ -10,6 +10,15 @@ import { loadAiStorage, saveAiStorage } from "../../utils/mobills/aiStorage.js";
 import { formatMoney, formatMonthKey } from "../../utils/mobills/formatters.js";
 import AiAnalysisResult from "./AiAnalysisResult";
 
+const MOBILLS_TEXTS = {
+  description: `Separa os gastos únicos do dia a dia, sugere categorias mais claras e mostra onde dá para economizar. Usa todas as despesas do período escolhido, contado a partir do último mês da planilha, sem os filtros da página. São até ${AI_ANALYSES_PER_MONTH} análises por mês, somadas às do analisador de fatura.`,
+  period: (value) => `Últimos ${value} meses`,
+  privacy: "A planilha e o nome das contas não são enviados.",
+  saved: "As dicas ficam salvas só neste navegador, para mostrar o que mudou quando você importar uma planilha mais nova.",
+  emptyTitle: "Sem despesas para analisar",
+  empty: "A planilha não tem despesas até a data de hoje.",
+};
+
 function SentData({ payload, names, omitted, disabled, onToggle }) {
   return (
     <details className="mobills-ai-data">
@@ -78,22 +87,22 @@ function Comparison({ comparison }) {
   );
 }
 
-export default function AiAnalysisPanel({ transactions }) {
+export default function AiAnalysisPanel({ transactions, today, storageKey, texts = MOBILLS_TEXTS, children }) {
   const [months, setMonths] = useState(12);
   const [consent, setConsent] = useState(false);
   const [omitted, setOmitted] = useState(() => new Set());
-  const [stored, setStored] = useState(loadAiStorage);
+  const [stored, setStored] = useState(() => loadAiStorage(storageKey));
   const [{ status, analysis, source, error }, setState] = useState({ status: "idle" });
   const requestRef = useRef(0);
-  const data = useMemo(() => buildAiAnalysis(transactions, months, { omitted }), [transactions, months, omitted]);
+  const data = useMemo(() => buildAiAnalysis(transactions, months, { today, omitted }), [transactions, months, omitted, today]);
   const names = useMemo(() => {
-    const refs = Object.values(buildAiAnalysis(transactions, months)?.refs ?? {}).concat(Object.values(data?.refs ?? {}));
+    const refs = Object.values(buildAiAnalysis(transactions, months, { today })?.refs ?? {}).concat(Object.values(data?.refs ?? {}));
     return [...new Map(refs.filter((ref) => ref.kind !== "category").map((ref) => [ref.key, ref])).values()];
-  }, [transactions, months, data]);
-  const comparison = useMemo(() => compareDiagnosis(transactions, stored.diagnosis), [transactions, stored.diagnosis]);
+  }, [transactions, months, data, today]);
+  const comparison = useMemo(() => compareDiagnosis(transactions, stored.diagnosis, today), [transactions, stored.diagnosis, today]);
   const organized = useMemo(
-    () => (analysis && source === data ? reorganize(transactions, months, analysis, data.refs, stored.overrides) : null),
-    [analysis, source, data, months, stored.overrides, transactions],
+    () => (analysis && source === data ? reorganize(transactions, months, analysis, data.refs, stored.overrides, today) : null),
+    [analysis, source, data, months, stored.overrides, transactions, today],
   );
 
   useEffect(() => {
@@ -104,7 +113,7 @@ export default function AiAnalysisPanel({ transactions }) {
 
   function updateStored(next) {
     setStored(next);
-    saveAiStorage(next);
+    saveAiStorage(next, storageKey);
   }
 
   function toggleName(key) {
@@ -117,7 +126,7 @@ export default function AiAnalysisPanel({ transactions }) {
 
   function clearStored() {
     setStored({ overrides: {}, diagnosis: null });
-    saveAiStorage(null);
+    saveAiStorage(null, storageKey);
   }
 
   async function analyze() {
@@ -127,7 +136,7 @@ export default function AiAnalysisPanel({ transactions }) {
       const result = await fetchSpendingAnalysis({ ...data.payload, consentimento: consent });
       if (request !== requestRef.current) return;
       setState({ status: "success", analysis: result, source: data });
-      updateStored({ ...stored, diagnosis: buildDiagnosis(transactions, months, result, data.refs) });
+      updateStored({ ...stored, diagnosis: buildDiagnosis(transactions, months, result, data.refs, today) });
     } catch (nextError) {
       if (request === requestRef.current) setState({ status: "error", error: nextError.message });
     }
@@ -141,15 +150,14 @@ export default function AiAnalysisPanel({ transactions }) {
         <div>
           <p className="eyebrow">Análise com IA</p>
           <h2 className="panel__title">Diagnóstico e organização dos gastos</h2>
-          <p className="muted">
-            Separa os gastos únicos do dia a dia, sugere categorias mais claras e mostra onde dá para economizar. Usa todas as despesas do período escolhido, contado a partir do último mês da planilha, sem os filtros da página. São até {AI_ANALYSES_PER_MONTH} análises por mês.
-          </p>
+          <p className="muted">{texts.description}</p>
         </div>
         <Form.Select className="tool-select mobills-compact-select" aria-label="Período da análise com IA" value={months} disabled={loading} onChange={(event) => setMonths(Number(event.target.value))}>
-          {AI_PERIODS.map((value) => <option key={value} value={value}>Últimos {value} meses</option>)}
+          {AI_PERIODS.map((value) => <option key={value} value={value}>{texts.period(value)}</option>)}
         </Form.Select>
       </div>
 
+      {children}
       {comparison ? <Comparison comparison={comparison} /> : null}
 
       {data ? (
@@ -164,7 +172,7 @@ export default function AiAnalysisPanel({ transactions }) {
             label="Autorizo o envio destes dados à SunSale System e à OpenAI para gerar a análise."
           />
           <p className="hint">
-            A planilha e o nome das contas não são enviados. Os nomes de lugares e as descrições dos maiores gastos são, e podem incluir pessoas: confira antes de autorizar.
+            {texts.privacy} Os nomes de lugares e as descrições dos maiores gastos são, e podem incluir pessoas: confira antes de autorizar.
             {" "}Veja a <Link to="/politica-de-privacidade">Política de Privacidade</Link>.
           </p>
           <div className="form__row">
@@ -178,7 +186,7 @@ export default function AiAnalysisPanel({ transactions }) {
               </Button>
             ) : null}
           </div>
-          <p className="hint">As dicas ficam salvas só neste navegador, para mostrar o que mudou quando você importar uma planilha mais nova.</p>
+          <p className="hint">{texts.saved}</p>
           {loading ? <LoadingState>Analisando seus gastos. Pode levar até um minuto…</LoadingState> : null}
           {status === "error" ? <ErrorState>{error}</ErrorState> : null}
           {organized ? (
@@ -191,7 +199,7 @@ export default function AiAnalysisPanel({ transactions }) {
           ) : null}
         </>
       ) : (
-        <EmptyState title="Sem despesas para analisar">A planilha não tem despesas até a data de hoje.</EmptyState>
+        <EmptyState title={texts.emptyTitle}>{texts.empty}</EmptyState>
       )}
     </section>
   );

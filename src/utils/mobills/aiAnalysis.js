@@ -79,6 +79,7 @@ export function buildAiAnalysis(transactions, months, { today = new Date(), omit
   const recentCount = complete.length >= 6 ? 3 : 1;
   const recent = complete.slice(-recentCount);
   const previous = complete.slice(0, -recentCount);
+  const loose = expenses.filter((item) => !item.isInstallment);
   const refs = {};
   const register = (prefix, items, toRef) => items.map((item, index) => {
     const id = `${prefix}${index + 1}`;
@@ -89,14 +90,14 @@ export function buildAiAnalysis(transactions, months, { today = new Date(), omit
   const categories = register("c", aggregateByCategory(expenses, LIMITS.categories), (item) => ({ kind: "category", key: item.category, name: shortName(item.category) }));
   const recurrences = register(
     "r",
-    detectRecurrences(expenses, 50)
+    detectRecurrences(loose, 50)
       .filter((item) => !omitted.has(item.key) && item.lastMonth >= (complete.at(-2) ?? complete[0]))
       .slice(0, LIMITS.recurrences),
     (item) => ({ kind: "place", key: item.key, name: shortName(item.description) }),
   );
   const places = register(
     "l",
-    summarizePlaces(expenses, complete).filter((item) => !omitted.has(item.key) && item.count >= 2).slice(0, LIMITS.places),
+    summarizePlaces(loose, complete).filter((item) => !omitted.has(item.key) && item.count >= 2).slice(0, LIMITS.places),
     (item) => ({ kind: "place", key: item.key, name: shortName(item.name) }),
   );
   const activeMonths = new Map([...groupBy(expenses, (item) => placeKey(item.description))].map(([key, items]) => [key, new Set(items.map((item) => getMonthKey(item.date))).size]));
@@ -169,7 +170,7 @@ export function reorganize(transactions, months, analysis, refs, overrides = {},
     return {
       item,
       type: single.has(item.id) ? "pontual" : overrides[category] ?? group?.tipo ?? "essencial",
-      category: moved.get(placeKey(item.description)) ?? group?.novaCategoria ?? category,
+      category: (item.isInstallment ? undefined : moved.get(placeKey(item.description))) ?? group?.novaCategoria ?? category,
       original: category,
     };
   });
@@ -194,7 +195,7 @@ export function reorganize(transactions, months, analysis, refs, overrides = {},
       .sort((a, b) => b.total - a.total),
     moves: analysis.mover
       .map((move) => {
-        const list = rows.filter((row) => row.type !== "pontual" && placeKey(row.item.description) === refs[move.id].key && groups.get(row.original)?.novaCategoria !== move.novaCategoria);
+        const list = rows.filter((row) => row.type !== "pontual" && !row.item.isInstallment && placeKey(row.item.description) === refs[move.id].key && groups.get(row.original)?.novaCategoria !== move.novaCategoria);
         return { ...move, name: refs[move.id].name, from: [...groupBy(list, (row) => row.original).keys()], count: list.length };
       })
       .filter((move) => move.count > 0),

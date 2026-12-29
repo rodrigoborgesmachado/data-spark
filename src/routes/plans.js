@@ -31,6 +31,7 @@ export const PREMIUM_FEATURES = [
   `Até ${BATCH_MAX} CPFs ou CNPJs por vez e validação de listas e planilhas`,
   "Massa de teste com escolha de campos e exportação em SQL",
   "Lista de compras, favoritos, histórico e modelos salvos na nuvem, em qualquer dispositivo",
-  `Analisador de relatórios do Mobills, com até ${AI_ANALYSES_PER_MONTH} análises com IA por mês`,
-  "Analisador de fatura do cartão Nubank, com parcelas futuras e comparação entre meses",
+  `Analisador de relatórios do Mobills, com gráficos e diagnóstico com IA`,
+  "Analisador de fatura do cartão Nubank, com parcelas futuras, comparação entre meses e diagnóstico com IA",
+  `Até ${AI_ANALYSES_PER_MONTH} análises com IA por mês, somando o Mobills e a fatura`,
 ];

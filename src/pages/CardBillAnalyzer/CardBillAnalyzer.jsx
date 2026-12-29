@@ -5,9 +5,12 @@ import Modal from "react-bootstrap/Modal";
 import { ErrorState, LoadingState } from "../../components/Feedback";
 import PageHeader from "../../components/PageHeader";
 import { addMonths, analyzeBill, mergeBill } from "../../utils/cardBill/analysis.js";
+import { AI_STORAGE_KEY } from "../../utils/cardBill/aiData.js";
 import { readBillFile } from "../../utils/cardBill/reader.js";
+import { saveAiStorage } from "../../utils/mobills/aiStorage.js";
 import { loadCardBills, saveCardBills } from "../../utils/cardBill/storage.js";
 import { formatMoney, formatMonthKey, formatNumber } from "../../utils/mobills/formatters.js";
+import BillAiPanel from "./BillAiPanel";
 import BillCharts from "./BillCharts";
 import BillComparison from "./BillComparison";
 import BillPurchases from "./BillPurchases";
@@ -30,7 +33,7 @@ function UploadPanel({ isLoading, onFiles }) {
         <p className="eyebrow">Importação local</p>
         <h2 className="panel__title">Arraste as faturas do Nubank</h2>
         <p className="muted">O Nubank exporta um arquivo por mês. Envie um ou vários de uma vez e, no mês seguinte, só a fatura nova.</p>
-        <p className="hint">Formato aceito: .csv. As faturas ficam salvas só neste navegador e não são enviadas a servidores.</p>
+        <p className="hint">Formato aceito: .csv. As faturas ficam salvas só neste navegador, e os arquivos não são enviados a servidores. A análise com IA é opcional e envia só totais e alguns gastos, com a sua autorização.</p>
       </div>
       <div className="mobills-upload__actions">
         <Form.Control
@@ -165,6 +168,7 @@ export default function CardBillAnalyzer({ title }) {
 
   function clearAll() {
     update({ bills: [], overrides: {} });
+    saveAiStorage(null, AI_STORAGE_KEY);
     setMessages([]);
     setErrors([]);
     setPending([]);
@@ -177,7 +181,7 @@ export default function CardBillAnalyzer({ title }) {
 
       <Modal show={isClearing} onHide={() => setIsClearing(false)} centered aria-labelledby="clear-bills-title">
         <Modal.Header closeButton><Modal.Title id="clear-bills-title">Apagar todas as faturas?</Modal.Title></Modal.Header>
-        <Modal.Body>As faturas e as categorias corrigidas serão apagadas deste navegador.</Modal.Body>
+        <Modal.Body>As faturas, as categorias corrigidas e o diagnóstico da IA serão apagadas deste navegador.</Modal.Body>
         <Modal.Footer>
           <Button variant="outline-secondary" onClick={() => setIsClearing(false)}>Cancelar</Button>
           <Button variant="danger" onClick={clearAll}>Apagar tudo</Button>
@@ -195,6 +199,7 @@ export default function CardBillAnalyzer({ title }) {
         <>
           <BillList analyses={analyses} selected={current.month} onSelect={setSelectedMonth} onRemove={removeBill} onClear={() => setIsClearing(true)} />
           <BillSummary analyses={analyses} bill={current} />
+          <BillAiPanel analyses={analyses} bill={current} fileName={data.bills.find((bill) => bill.month === current.month).fileName} />
           <BillComparison analyses={analyses} bill={current} />
           <BillCharts analyses={analyses} bill={current} />
           <BillPurchases key={current.month} bill={current} onCategoryChange={(key, category) => update({ ...data, overrides: { ...data.overrides, [key]: category } })} />
