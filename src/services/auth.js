@@ -59,6 +59,10 @@ export async function register(name, email, password) {
   return toSession(await call("/auth/register", { method: "POST", body: JSON.stringify({ Name: name.trim(), Email: normalizeEmail(email), Password: password }) }, "Não foi possível criar a conta."));
 }
 
+export async function renewSession(token) {
+  return toSession(await call("/auth/renew", authorized(token, { method: "POST", signal: AbortSignal.timeout(10000) }), "Não foi possível renovar a sessão."));
+}
+
 export async function recoverPassword(email) {
   if (!validEmail(email)) throw new Error("Informe um e-mail válido.");
   await call("/auth/recover", { method: "POST", body: JSON.stringify({ Email: normalizeEmail(email), Returnurl: `${location.origin}/conta` }) }, "Não foi possível solicitar a recuperação de senha.");

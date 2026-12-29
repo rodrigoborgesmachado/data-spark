@@ -4,9 +4,10 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Modal from "react-bootstrap/Modal";
 import { ErrorState } from "../components/Feedback";
-import { fetchProfile, loadSession, login, recoverPassword, register, storeSession } from "../services/auth";
+import { fetchProfile, loadSession, login, recoverPassword, register, renewSession, storeSession } from "../services/auth";
 import { AuthContext } from "./AuthContext";
 import { startCloud, stopCloud } from "./cloud";
+import { renewStoredSession } from "./sessionRenewal";
 
 const TITLES = { login: "Entrar no Data Spark", register: "Criar sua conta", recover: "Recuperar senha" };
 const ACTIONS = { login: "Entrar", register: "Criar conta", recover: "Enviar link" };
@@ -90,10 +91,19 @@ export default function AuthProvider({ children }) {
     if (!token) return;
     let active = true;
     fetchProfile(token)
-      .then((value) => {
+      .then(async (value) => {
         if (!active) return;
-        if (!value) update(null);
-        else setProfile(value);
+        if (!value) {
+          update(null);
+          return;
+        }
+        const renewed = await renewStoredSession(token, loadSession, renewSession);
+        if (!active) return;
+        if (renewed) {
+          storeSession(renewed);
+          setSession(renewed);
+        }
+        setProfile(value);
       })
       .catch(() => { if (active) setProfile(null); });
     return () => { active = false; };
